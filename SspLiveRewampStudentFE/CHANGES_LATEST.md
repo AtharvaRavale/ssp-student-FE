@@ -1,0 +1,22 @@
+# Latest Public Frontend Fixes
+
+- Inquiry popup fixed for unauthorized visitors.
+  - Uses token-only auth check (`mc_access`, `mc_refresh`).
+  - Old submitted popup key will not block the new popup.
+  - Shows shortly after visit and repeats every 1 minute until submitted.
+  - Smaller popup form.
+- Public navigation now uses real separate pages:
+  - `/` Home
+  - `/masterclasses` Masterclasses
+  - `/why-ssplive` Why SSPlive
+  - `/classes/:id` Class detail
+- Home page spacing tightened.
+  - Reduced left/right whitespace.
+  - Reduced top hero whitespace above the Now Enrolling badge.
+- Masterclasses page has filters:
+  - Search by class/topic/instructor
+  - Course filter
+  - Max price filter
+  - Sort by price/name
+- StaticFE theme colors preserved.
+- Dynamic API logic preserved.

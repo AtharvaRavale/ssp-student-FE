@@ -1,0 +1,91 @@
+export const masterclasses = [
+  {
+    id: 1,
+    icon: "🌐",
+    tag: "Web Dev",
+    color: "#6366F1",
+    bg: "#EEF2FF",
+    lightColor: "#C7D2FE",
+    title: "Build Your First Web App",
+    desc: "Frontend, backend, database, and deployment — all in one live session.",
+    date: "31 May",
+    time: "7:00 PM",
+    level: "Beginner Friendly",
+    duration: "90 min",
+    topics: [
+      "How frontend & backend talk",
+      "APIs in real projects",
+      "Database-backed logic",
+      "Deployment basics",
+    ],
+  },
+  {
+    id: 2,
+    icon: "🐍",
+    tag: "Python",
+    color: "#059669",
+    bg: "#ECFDF5",
+    lightColor: "#A7F3D0",
+    title: "Python + SQL Practical Bootcamp",
+    desc: "Database-backed application logic with real use cases and queries.",
+    date: "8 June",
+    time: "6:00 PM",
+    level: "Beginner–Intermediate",
+    duration: "90 min",
+    topics: [
+      "SQL queries in real apps",
+      "Python + database connection",
+      "Real-world data flow",
+      "Project structure",
+    ],
+  },
+  {
+    id: 3,
+    icon: "🔧",
+    tag: "Dev Skills",
+    color: "#D97706",
+    bg: "#FFFBEB",
+    lightColor: "#FDE68A",
+    title: "Debugging & Project Thinking",
+    desc: "How developers approach errors, break down requirements, and finish features.",
+    date: "15 June",
+    time: "5:30 PM",
+    level: "All Levels",
+    duration: "90 min",
+    topics: [
+      "Reading error messages",
+      "Breaking down requirements",
+      "Project-first mindset",
+      "How devs actually work",
+    ],
+  },
+];
+
+export const problems = [
+  {
+    num: "01",
+    q: "Watched tutorials but can't build?",
+    a: "Project-first masterclasses where concepts live inside real applications.",
+    icon: "📺",
+  },
+  {
+    num: "02",
+    q: "Stuck with no quick support?",
+    a: "Short explanation videos, recordings, and issue-based learning keep you moving.",
+    icon: "🛑",
+  },
+  {
+    num: "03",
+    q: "Don't know what to learn next?",
+    a: "Structured paths with weekly outcomes, masterclasses, and project milestones.",
+    icon: "🗺",
+  },
+  {
+    num: "04",
+    q: "Notes and recordings scattered?",
+    a: "One student portal — everything organized, searchable, always accessible.",
+    icon: "📂",
+  },
+];
+
+// ── SHARED HOOKS ──────────────────────────────────────────────────────────────
