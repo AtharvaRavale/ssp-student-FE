@@ -896,13 +896,13 @@ export function ThemeHomeContent({ setPage, crystalClasses, openClass }) {
                   Explore Masterclasses
                 </button>
 
-                <button
+                {/* <button
                   className="cp-btn cp-btn-light"
                   type="button"
                   onClick={() => setPage("career")}
                 >
                   Teach with SSP Live
-                </button>
+                </button> */}
               </div>
 
               <div className="cp-home-lab-proof-cloud">
@@ -1182,7 +1182,7 @@ export function ThemeHomeContent({ setPage, crystalClasses, openClass }) {
         </div>
       </section>
 
-      <section className="cp-section cp-class-section cp-home-lab-live-section-v2">
+      {/* <section className="cp-section cp-class-section cp-home-lab-live-section-v2">
         <div className="cp-container">
           <AnimIn style={{ marginBottom: 28 }}>
             <div className="cp-section-head">
@@ -1222,7 +1222,7 @@ export function ThemeHomeContent({ setPage, crystalClasses, openClass }) {
             </div>
           )}
         </div>
-      </section>
+      </section> */}
 
       <section className="cp-home-lab-outcome cp-home-lab-outcome-v2">
         <div className="cp-container cp-home-lab-outcome-grid">

@@ -569,47 +569,170 @@ export const normalizeRegistrationFields = (registrationForm = {}) => {
 export const getFieldId = (field = {}) =>
   String(field.id || field.key || field.name || field.label || "");
 
-export const getFieldInitialValue = (field = {}) => {
-  if (field.default_value !== undefined && field.default_value !== null) {
+// export const getFieldInitialValue = (field = {}) => {
+//   if (field.default_value !== undefined && field.default_value !== null) {
+//     return field.default_value;
+//   }
+
+//   if (field.type === "checkbox") return false;
+//   if (field.type === "multi_select") return [];
+
+//   return "";
+// };
+
+export const getFieldInitialValue = (
+  field = {},
+  allowConfiguredDefault = true,
+) => {
+  /*
+   * Backend-configured default values are allowed only when
+   * a logged-in student is opening the form.
+   *
+   * Guest/public forms must always begin empty.
+   */
+  if (
+    allowConfiguredDefault &&
+    field.default_value !== undefined &&
+    field.default_value !== null
+  ) {
     return field.default_value;
   }
 
-  if (field.type === "checkbox") return false;
-  if (field.type === "multi_select") return [];
+  const type = String(field.type || "text").toLowerCase();
+
+  if (type === "checkbox") return false;
+  if (type === "multi_select") return [];
 
   return "";
 };
 
-export const buildFieldValues = (fields = [], student = null) => {
+// export const buildFieldValues = (fields = [], student = null) => {
+//   const values = {};
+
+//   fields.forEach((field) => {
+//     const fieldId = getFieldId(field);
+//     if (!fieldId) return;
+
+//     const label = String(field.label || fieldId).toLowerCase();
+//     let value = getFieldInitialValue(field);
+
+//     if (!value && student) {
+//       if (
+//         label.includes("name") ||
+//         ["name", "full_name", "fullname"].includes(fieldId.toLowerCase())
+//       ) {
+//         value =
+//           student.name ||
+//           student.full_name ||
+//           [student.first_name, student.last_name].filter(Boolean).join(" ");
+//       } else if (
+//         label.includes("email") ||
+//         fieldId.toLowerCase().includes("email")
+//       ) {
+//         value = student.email || student.username || "";
+//       } else if (
+//         label.includes("phone") ||
+//         label.includes("mobile") ||
+//         fieldId.toLowerCase().includes("phone")
+//       ) {
+//         value = student.phone || student.mobile || "";
+//       }
+//     }
+
+//     values[fieldId] = value;
+//   });
+
+//   return values;
+// };
+
+
+export const buildFieldValues = (
+  fields = [],
+  student = null,
+) => {
   const values = {};
+  const hasLoggedInStudent = Boolean(student);
 
   fields.forEach((field) => {
     const fieldId = getFieldId(field);
+
     if (!fieldId) return;
 
-    const label = String(field.label || fieldId).toLowerCase();
-    let value = getFieldInitialValue(field);
+    const normalizedFieldId =
+      String(fieldId).toLowerCase();
 
-    if (!value && student) {
-      if (
+    const label =
+      String(field.label || fieldId).toLowerCase();
+
+    /*
+     * When there is no logged-in student:
+     * - text/email/phone/date fields start empty
+     * - checkbox starts false
+     * - multi-select starts []
+     * - backend default_value is ignored
+     */
+    let value = getFieldInitialValue(
+      field,
+      hasLoggedInStudent,
+    );
+
+    if (hasLoggedInStudent) {
+      const isNameField =
         label.includes("name") ||
-        ["name", "full_name", "fullname"].includes(fieldId.toLowerCase())
-      ) {
-        value =
-          student.name ||
-          student.full_name ||
-          [student.first_name, student.last_name].filter(Boolean).join(" ");
-      } else if (
+        [
+          "name",
+          "full_name",
+          "fullname",
+          "student_name",
+        ].includes(normalizedFieldId);
+
+      const isEmailField =
         label.includes("email") ||
-        fieldId.toLowerCase().includes("email")
-      ) {
-        value = student.email || student.username || "";
-      } else if (
+        normalizedFieldId.includes("email");
+
+      const isPhoneField =
         label.includes("phone") ||
         label.includes("mobile") ||
-        fieldId.toLowerCase().includes("phone")
-      ) {
-        value = student.phone || student.mobile || "";
+        label.includes("contact") ||
+        normalizedFieldId.includes("phone") ||
+        normalizedFieldId.includes("mobile") ||
+        normalizedFieldId.includes("contact");
+
+      if (isNameField) {
+        const loggedInName =
+          student.name ||
+          student.full_name ||
+          student.display_name ||
+          [
+            student.first_name,
+            student.last_name,
+          ]
+            .filter(Boolean)
+            .join(" ") ||
+          "";
+
+        if (loggedInName) {
+          value = loggedInName;
+        }
+      } else if (isEmailField) {
+        const loggedInEmail =
+          student.email ||
+          student.username ||
+          "";
+
+        if (loggedInEmail) {
+          value = loggedInEmail;
+        }
+      } else if (isPhoneField) {
+        const loggedInPhone =
+          student.phone ||
+          student.mobile ||
+          student.mobile_number ||
+          "";
+
+        if (loggedInPhone) {
+          value = loggedInPhone;
+        }
       }
     }
 
@@ -739,12 +862,34 @@ export function DynamicEnrollmentForm({ session, onSuccess, setPage }) {
   const passwordIssues = getPasswordStrengthIssues(password);
   const passwordHasValue = Boolean(password);
 
+  // useEffect(() => {
+  //   setValues(buildFieldValues(fields, getStoredStudent()));
+  //   setErrors({});
+  //   setServerMessage("");
+  //   setSuccess(false);
+  // }, [fields]);
+
   useEffect(() => {
-    setValues(buildFieldValues(fields, getStoredStudent()));
-    setErrors({});
-    setServerMessage("");
-    setSuccess(false);
-  }, [fields]);
+  setValues(
+    buildFieldValues(
+      fields,
+      student,
+    ),
+  );
+
+  setPassword("");
+  setErrors({});
+  setServerMessage("");
+  setSuccess(false);
+}, [
+  fields,
+  student?.id,
+  student?.email,
+  student?.phone,
+  student?.mobile,
+  student?.first_name,
+  student?.last_name,
+]);
 
   const updateValue = (fieldId, value) => {
     setValues((prev) => ({ ...prev, [fieldId]: value }));
@@ -901,6 +1046,9 @@ export function DynamicEnrollmentForm({ session, onSuccess, setPage }) {
     }
   };
 
+  const getBrowserFieldName = (fieldId) =>
+  `ssp_masterclass_${session?.id || "public"}_${fieldId}`;
+
   const renderField = (field) => {
     const fieldId = getFieldId(field);
     const type = normalizeFieldType(field.type);
@@ -911,12 +1059,19 @@ export function DynamicEnrollmentForm({ session, onSuccess, setPage }) {
     if (type === "textarea") {
       return (
         <textarea
-          className="cp-input cp-textarea"
-          rows={4}
-          value={value}
-          placeholder={placeholder}
-          onChange={(event) => updateValue(fieldId, event.target.value)}
-        />
+  className="cp-input cp-textarea"
+  name={getBrowserFieldName(fieldId)}
+  autoComplete="off"
+  rows={4}
+  value={value}
+  placeholder={placeholder}
+  onChange={(event) =>
+    updateValue(
+      fieldId,
+      event.target.value,
+    )
+  }
+/>
       );
     }
 
@@ -1010,20 +1165,36 @@ export function DynamicEnrollmentForm({ session, onSuccess, setPage }) {
               : "text";
 
     return (
+      // <input
+      //   className="cp-input"
+      //   type={inputType}
+      //   value={value}
+      //   placeholder={placeholder}
+      //   onChange={(event) => updateValue(fieldId, event.target.value)}
+      // />
       <input
-        className="cp-input"
-        type={inputType}
-        value={value}
-        placeholder={placeholder}
-        onChange={(event) => updateValue(fieldId, event.target.value)}
-      />
+  className="cp-input"
+  name={getBrowserFieldName(fieldId)}
+  autoComplete="off"
+  type={inputType}
+  value={value}
+  placeholder={placeholder}
+  onChange={(event) =>
+    updateValue(
+      fieldId,
+      event.target.value,
+    )
+  }
+/>
     );
   };
 
   return (
     <motion.form
-      className="cp-form cp-dynamic-enroll-form cp-enrollment-card"
-      onSubmit={submit}
+  className="cp-form cp-dynamic-enroll-form cp-enrollment-card"
+  name={`ssp-masterclass-enrollment-${session?.id || "public"}`}
+  autoComplete="off"
+  onSubmit={submit}
       initial={{ opacity: 0, y: 22 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}

@@ -2092,7 +2092,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import authBg from "./bg3.jpeg";
+// import authBg from "./bg3.jpeg";
+import authBg from "./loginbg.jpg";
+
 import {
   authApi,
   getStoredStudent,
@@ -2155,7 +2157,7 @@ export const getPasswordStrengthLabel = (password = "") => {
 
 const authCopy = {
   login: {
-    chip: "SSP Live",
+    
     title: "Learn Like a Student. Work Like an Intern.",
     text: "Login to continue your enrolled classes, live sessions, recordings and learning progress.",
     kicker: "Deliver Like a Developer.",
@@ -2864,11 +2866,28 @@ function AuthExperience({ initialMode = "login" }) {
   const [contentMode, setContentMode] = useState(initialMode);
   const [contentChanging, setContentChanging] = useState(false);
 
+  // useEffect(() => {
+  //   if (getStoredStudent()) {
+  //     navigate("/", { replace: true });
+  //   }
+  // }, [navigate]);
   useEffect(() => {
-    if (getStoredStudent()) {
-      navigate("/", { replace: true });
-    }
-  }, [navigate]);
+  /*
+   * Logged-in students should not reopen
+   * the login or registration pages.
+   *
+   * However, they must be allowed to open
+   * the change-password page from the navbar.
+   */
+  if (
+    getStoredStudent() &&
+    initialMode !== "change-password"
+  ) {
+    navigate("/", {
+      replace: true,
+    });
+  }
+}, [initialMode, navigate]);
 
   useEffect(() => {
     setPanelMode(initialMode);

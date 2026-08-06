@@ -118,6 +118,7 @@
 import { motion } from "framer-motion";
 import { AnimIn } from "./animation.jsx";
 import { EmptyBlock, InlineMessage, LoaderBlock } from "./UiBlocks.jsx";
+import { resolveMedia } from "../../../utils/sessionDisplay.js";
 
 export function ThemeMasterclassesContent({
   classSearch,
@@ -186,22 +187,51 @@ export function ThemeMasterclassesContent({
 
         {crystalClasses.length ? (
           <div className="cp-class-grid cp-premium-class-grid">
-            {crystalClasses.map((mc, index) => (
-              <AnimIn key={mc.id} delay={(index % 9) * 0.05}>
-                <motion.article
-                  className="cp-class-card cp-premium-class-card"
-                  role="button"
-                  tabIndex={0}
-                  whileHover={{ y: -6 }}
-                  whileTap={{ scale: 0.99 }}
-                  onClick={() => openClass(mc.id)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      openClass(mc.id);
-                    }
-                  }}
-                >
-                  <div className="cp-card-topline">
+            {crystalClasses.map((mc, index) => {
+              const backgroundImage = resolveMedia(
+                mc.backgroundImage ||
+                  mc.raw?.background_image ||
+                  mc.raw?.background_image_url ||
+                  mc.raw?.poster_url ||
+                  "",
+              );
+
+              return (
+                <AnimIn key={mc.id} delay={(index % 9) * 0.05}>
+                  <motion.article
+                    className={`cp-class-card cp-premium-class-card ${
+                      backgroundImage ? "has-session-background" : ""
+                    }`}
+                    role="button"
+                    tabIndex={0}
+                    whileHover={{ y: -6 }}
+                    whileTap={{ scale: 0.99 }}
+                    onClick={() => openClass(mc.id)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        openClass(mc.id);
+                      }
+                    }}
+                  >
+                    {backgroundImage ? (
+                      <div className="cp-session-card-background" aria-hidden="true">
+                        <img
+                          src={backgroundImage}
+                          alt=""
+                          loading="lazy"
+                          onError={(event) => {
+                            event.currentTarget.style.display = "none";
+                            console.error(
+                              "Masterclass background failed to load:",
+                              backgroundImage,
+                            );
+                          }}
+                        />
+                        <div className="cp-session-card-overlay" />
+                      </div>
+                    ) : null}
+
+                    <div className="cp-card-topline">
                     <span className="cp-class-tag">{mc.tag}</span>
                     <span className="cp-card-price">{mc.price}</span>
                   </div>
@@ -232,9 +262,10 @@ export function ThemeMasterclassesContent({
                   >
                     View Details
                   </button>
-                </motion.article>
-              </AnimIn>
-            ))}
+                  </motion.article>
+                </AnimIn>
+              );
+            })}
           </div>
         ) : null}
 

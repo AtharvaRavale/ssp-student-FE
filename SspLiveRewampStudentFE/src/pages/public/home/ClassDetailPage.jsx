@@ -548,7 +548,7 @@ import {
   mapSessionToCard,
   toDisplayLabel,
 } from "./sessionUtils.js";
-
+import { resolveMedia } from "../../../utils/sessionDisplay.js";
 const getFieldId = (field = {}) =>
   field.id || field.key || field.name || field.label || "";
 
@@ -697,7 +697,16 @@ export function ClassDetailPage({ detailId, setPage }) {
     lightColor: "#BFD4C5",
     shadow: "rgba(35,83,71,.28)",
   });
-
+const detailBackgroundImage = resolveMedia(
+  firstValue(
+    session.background_image,
+    session.background_image_url,
+    session.poster_url,
+    session.course_detail?.thumbnail_url,
+    session.course_detail?.thumbnail,
+    "",
+  ),
+);
   const enrollmentId = firstValue(
     queryEnrollmentId,
     enrollmentContext ? getEnrollmentId(enrollmentContext) : "",
@@ -789,8 +798,29 @@ export function ClassDetailPage({ detailId, setPage }) {
     <main className="cp-section cp-detail-page-wrap">
       <div className="cp-container">
         <AnimIn>
-          <section className="cp-detail-hero">
-            <span className="cp-section-label">Class detail</span>
+ <section
+    className={`cp-detail-hero ${
+      detailBackgroundImage ? "has-background-image" : ""
+    }`}
+    style={
+      detailBackgroundImage
+        ? {
+            backgroundImage: `
+              linear-gradient(
+                90deg,
+                rgba(8, 28, 23, 0.92) 0%,
+                rgba(8, 28, 23, 0.76) 42%,
+                rgba(8, 28, 23, 0.45) 100%
+              ),
+              url("${detailBackgroundImage}")
+            `,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }
+        : undefined
+    }
+  >            <span className="cp-section-label">Class detail</span>
             <h1 className="cp-section-title">{card.title}</h1>
             <p>{card.desc}</p>
 

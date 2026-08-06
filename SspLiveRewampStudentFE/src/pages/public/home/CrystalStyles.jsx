@@ -1,163 +1,24 @@
-// export function CrystalStyles() {
-//   return (
-//       <style>{`
-//             @keyframes cpTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-//             @keyframes cpFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-//             @keyframes cpFloatSoft{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-8px,0)}}
-//             @keyframes cpShine{0%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
-    
-//     @keyframes cpPulseLine{0%,100%{opacity:.35}50%{opacity:1}}
-    
-//             .crystal-pro-page{min-height:100vh;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#073F3A;background:radial-gradient(circle at 12% 0%,rgba(45,212,191,.24),transparent 28%),radial-gradient(circle at 92% 8%,rgba(14,165,233,.16),transparent 30%),linear-gradient(180deg,#F0FDFA 0%,#ECFEFF 42%,#FFFFFF 100%);overflow-x:hidden}
-//             .cp-container{width:min(1120px,calc(100% - 36px));margin:0 auto}
-//             .cp-nav{position:sticky;top:0;z-index:100;height:70px;padding:0 clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(240,253,250,.88);border-bottom:1px solid rgba(13,148,136,.14);backdrop-filter:blur(18px)}
-    
-    
-//     .cp-logo{border:0;background:transparent;cursor:pointer;font-size:23px;font-weight:950;letter-spacing:-1.2px;color:#073F3A;line-height:1;display:inline-flex;align-items:center;gap:2px;padding:6px 8px 6px 0}.cp-logo span{background:linear-gradient(135deg,#0D9488,#0EA5E9);-webkit-background-clip:text;background-clip:text;color:transparent}
-    
-    
-    
-//             .cp-nav-links,.cp-nav-actions{display:flex;align-items:center;gap:8px}.cp-nav button{cursor:pointer}.cp-nav-links button{border:0;background:transparent;color:#5EAAA2;font-size:14px;font-weight:800;padding:9px 13px;border-radius:999px;transition:.22s ease}.cp-nav-links button:hover{background:rgba(13,148,136,.08);color:#0D9488}
-//             .cp-nav-secondary,.cp-nav-primary,.cp-btn{border:0;border-radius:999px;font-weight:900;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}.cp-nav-secondary{background:rgba(255,255,255,.74);color:#0D9488;border:1px solid rgba(13,148,136,.20);padding:10px 18px;font-size:13px}.cp-nav-primary{background:linear-gradient(135deg,#0D9488,#0EA5E9);color:#fff;padding:11px 22px;font-size:13px;box-shadow:0 14px 30px rgba(13,148,136,.22)}.cp-nav-primary:hover,.cp-btn:hover,.cp-nav-secondary:hover{transform:translateY(-2px)}
-//             .cp-hero{position:relative;padding:clamp(38px,5vw,68px) 0 64px;overflow:hidden}.cp-hero:before{content:"";position:absolute;right:-18vw;top:-18vw;width:62vw;height:62vw;border-radius:999px;background:rgba(14,165,233,.16);opacity:.72;pointer-events:none;z-index:0}.cp-hero:after{content:"";position:absolute;right:-7vw;top:-120px;width:58vw;height:calc(100% + 240px);background:linear-gradient(115deg,transparent 0 32%,rgba(224,242,254,.74) 32% 100%);pointer-events:none;z-index:0}
-            
-            
-            
-//     .cp-hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(320px,.78fr);gap:clamp(24px,4vw,48px);align-items:center}
-    
-            
-//             .cp-hero-copy{animation:cpFadeUp .7s cubic-bezier(.16,1,.3,1) both}
-            
-            
-            
-//             .cp-kicker,.cp-section-label{display:inline-flex;align-items:center;width:fit-content;background:rgba(13,148,136,.08);color:#0D9488;border:1px solid rgba(13,148,136,.14);border-radius:999px;padding:6px 15px;font-size:11px;font-weight:950;text-transform:uppercase;letter-spacing:1.3px}
-            
-//     .cp-hero h1{margin:24px 0 18px;max-width:760px;font-size:clamp(42px,5.55vw,70px);line-height:.98;letter-spacing:-3px;font-weight:950;color:#073F3A}
-    
-    
-//     .cp-type-line{display:inline-flex;align-items:baseline;gap:.18em;min-height:1.08em;white-space:nowrap;overflow:visible;max-width:100%}.cp-real-word{display:inline-block;flex:0 0 auto;background:linear-gradient(135deg,#0D9488,#0EA5E9);-webkit-background-clip:text;background-clip:text;color:transparent}.cp-gradient-text{position:relative;display:inline-block;min-width:12.8ch;min-height:1.05em;background:linear-gradient(135deg,#0D9488,#0EA5E9);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}.cp-cursor{position:absolute;left:100%;top:.02em;display:inline-block;color:#0D9488;opacity:.8;margin-left:.08em;animation:none!important;transform:none!important}
-    
-    
-//             .cp-hero p{max-width:520px;margin:0 0 32px;color:#2D7A73;font-size:17px;line-height:1.8}.cp-actions{display:flex;flex-wrap:wrap;gap:12px}.cp-btn{cursor:pointer;padding:15px 28px;font-size:14px}.cp-btn-solid{color:#fff;background:linear-gradient(135deg,#0D9488,#0EA5E9);box-shadow:0 18px 36px rgba(13,148,136,.24)}.cp-btn-light{color:#0D9488;background:rgba(255,255,255,.90);border:1px solid rgba(13,148,136,.16)}
-//             .cp-visual{position:relative;min-height:520px;animation:cpFadeUp .7s cubic-bezier(.16,1,.3,1) .12s both}.cp-aurora-panel{position:relative;width:min(100%,520px);height:520px;border-radius:0;overflow:visible;background:transparent;border:0;box-shadow:none;transform:translateZ(0)}.cp-aurora-panel:before{content:"";position:absolute;right:-120px;top:-95px;width:330px;height:330px;border-radius:999px;background:radial-gradient(circle,rgba(45,212,191,.22),transparent 70%);animation:cpFloatSoft 7s ease-in-out infinite;pointer-events:none}.cp-aurora-panel:after{content:"";position:absolute;right:-170px;bottom:-100px;width:280px;height:280px;border-radius:999px;background:radial-gradient(circle,rgba(14,165,233,.15),transparent 72%);animation:cpFloatSoft 8s ease-in-out infinite reverse;pointer-events:none}.cp-aurora-shape{display:none}.cp-orbit-wrap{position:absolute;left:50%;top:50%;width:360px;height:360px;transform:translate(-50%,-50%)}.cp-orbit-ring{position:absolute;inset:28px;border-radius:999px;border:1.5px dashed rgba(13,148,136,.28);animation:cpOrbitBreath 5.5s ease-in-out infinite}.cp-orbit-ring:before{content:"";position:absolute;inset:58px;border-radius:999px;border:1px solid rgba(14,165,233,.16)}.cp-orbit-core{position:absolute;left:50%;top:50%;z-index:8;width:118px;height:118px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translate(-50%,-50%);color:#fff;background:linear-gradient(135deg,#0D9488,#0EA5E9);box-shadow:0 24px 48px rgba(13,148,136,.22),inset 0 0 0 1px rgba(255,255,255,.18);animation:cpFloatSoft 4.8s ease-in-out infinite}.cp-orbit-core span{font-size:14px;font-weight:950;letter-spacing:2px;line-height:1}.cp-orbit-core strong{margin-top:8px;font-size:30px;font-weight:950;letter-spacing:.3px;line-height:1}
-            
-            
-            
-            
-//     .cp-orbit-wrap{position:absolute;left:50%;top:50%;width:370px;height:370px;transform:translate(-50%,-50%);overflow:visible}.cp-orbit-belt{position:absolute;inset:0;z-index:5;transform-origin:50% 50%;animation:cpSolarOrbit 18s linear infinite;will-change:transform}.cp-orbit-belt:hover{animation-play-state:paused}.cp-orbit-node{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--angle)) translateX(176px);transform-origin:0 0}.cp-orbit-chip{position:absolute;left:0;top:0;z-index:6;border-radius:999px;padding:8px 15px;background:rgba(255,255,255,.94);box-shadow:0 14px 34px rgba(13,148,136,.11);font-size:14px;font-weight:950;white-space:nowrap;color:var(--orbit-color);border:1.5px solid var(--orbit-color);transform:translate(-50%,-50%) rotate(var(--counter));transition:transform .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease,border-color .22s ease;animation:cpSolarCounter 18s linear infinite;will-change:transform}.cp-orbit-node:hover .cp-orbit-chip{animation-play-state:paused;transform:translate(-50%,-50%) rotate(var(--counter)) scale(1.06);box-shadow:0 22px 46px rgba(13,148,136,.18);background:linear-gradient(135deg,#0D9488,#0EA5E9)!important;color:#fff!important;border-color:transparent!important}@keyframes cpOrbitBreath{0%,100%{transform:scale(1);opacity:.74}50%{transform:scale(1.04);opacity:1}}@keyframes cpSolarOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes cpSolarCounter{from{transform:translate(-50%,-50%) rotate(var(--counter))}to{transform:translate(-50%,-50%) rotate(calc(var(--counter) - 360deg))}}
-            
-//             .cp-detail-stack{display:flex;flex-direction:column;gap:16px}.cp-detail-card{--accent:#0D9488;--mx:50%;--my:50%;:0deg;position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(240,253,250,.76));border:1px solid rgba(13,148,136,.14);box-shadow:0 12px 28px rgba(13,148,136,.055);cursor:pointer;transform:translate3d(0,0,0);backface-visibility:hidden;transition:transform .34s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .34s cubic-bezier(.22,1,.36,1),background .42s ease,color .28s ease;will-change:transform,box-shadow}.cp-detail-card:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,var(--accent),#7DD3FC);opacity:.78;transition:opacity .32s ease,background .32s ease;z-index:0}.cp-detail-card:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.40),transparent 38%);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:0}.cp-detail-card>*{position:relative;z-index:1}.cp-detail-card.open:before{background:rgba(255,255,255,.38);opacity:.88}.cp-detail-card:hover{transform:translate3d(0,-4px,0);border-color:rgba(13,148,136,.28);box-shadow:0 20px 46px rgba(13,148,136,.11)}.cp-detail-card:hover:after{opacity:.72}.cp-detail-card.open:hover{box-shadow:0 26px 62px rgba(13,148,136,.18)}.cp-detail-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,300px);align-items:center;gap:22px;padding:24px 28px;transition:padding .34s cubic-bezier(.22,1,.36,1)}.cp-detail-copy h3{margin:10px 0 7px;font-size:23px;line-height:1.18;color:#083F3A;letter-spacing:-.6px;transition:color .28s ease}.cp-detail-copy p{margin:0;max-width:620px;color:#3B8079;font-size:14px;line-height:1.65;transition:color .28s ease}.cp-detail-card .cp-class-tag{background:rgba(13,148,136,.075);color:var(--accent);border:1px solid rgba(13,148,136,.10);transition:background .28s ease,color .28s ease,border-color .28s ease}.cp-detail-meta-box{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:12px}.cp-detail-meta{justify-content:flex-end;margin:0}.cp-detail-meta span{background:rgba(13,148,136,.065);color:#0D9488;transition:background .28s ease,color .28s ease,border-color .28s ease}
-//     .cp-detail-toggle{
-//       flex:0 0 auto;
-//       position:relative;
-//       display:inline-flex;
-//       align-items:center;
-//       justify-content:center;
-//       box-shadow:0 10px 22px rgba(13,148,136,.10);
-//       transition:
-//         transform .28s cubic-bezier(.22,1,.36,1),
-//         background .28s ease,
-//         color .28s ease,
-//         border-color .28s ease,
-//         box-shadow .28s ease;
-//       will-change:transform;
-//     }
-    
-//     .cp-detail-toggle:hover{
-//       transform:translate3d(0,-1px,0) scale(1.045);
-//       box-shadow:0 14px 28px rgba(13,148,136,.16);
-//     }
-    
-//     /* IMPORTANT: no rotate here, so button position/icon won't shift */
-//     .cp-detail-toggle.open{
-//       transform:none;
-//     }
-    
-//     .cp-detail-toggle.open:hover{
-//       transform:translate3d(0,-1px,0) scale(1.045);
-//     }
-    
-//     .cp-detail-toggle-line{
-//       position:absolute;
-//       width:16px;
-//       height:2.5px;
-//       border-radius:999px;
-//       background:currentColor;
-//       transition:
-//         transform .28s cubic-bezier(.22,1,.36,1),
-//         opacity .22s ease;
-//     }
-    
-//     /* horizontal line = always visible */
-//     .cp-detail-toggle-line:nth-child(1){
-//       transform:rotate(0deg);
-//       opacity:1;
-//     }
-    
-//     /* vertical line = plus when closed */
-//     .cp-detail-toggle-line:nth-child(2){
-//       transform:rotate(90deg) scaleX(1);
-//       opacity:1;
-//     }
-    
-//     /* open state = minus */
-//     .cp-detail-toggle.open .cp-detail-toggle-line:nth-child(2){
-//       transform:rotate(90deg) scaleX(0);
-//       opacity:0;
-//     }
-    
-    
-    
-            
-//             .cp-detail-body{display:grid;grid-template-rows:0fr;opacity:0;transform:translate3d(0,-8px,0);transition:grid-template-rows .54s cubic-bezier(.22,1,.36,1),opacity .28s ease,transform .54s cubic-bezier(.22,1,.36,1);will-change:grid-template-rows,opacity,transform}.cp-detail-card.open .cp-detail-body{grid-template-rows:1fr;opacity:1;transform:translate3d(0,0,0)}.cp-detail-inner{min-height:0;overflow:hidden;padding:0 28px;border-top:1px solid transparent;transition:padding .54s cubic-bezier(.22,1,.36,1),border-color .32s ease}.cp-detail-card.open .cp-detail-inner{padding:0 28px 26px;border-color:rgba(255,255,255,.22)}.cp-topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.cp-topic-grid span{border-radius:999px;padding:8px 11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:12px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translate3d(0,7px,0);transition:opacity .28s ease,transform .42s cubic-bezier(.22,1,.36,1)}.cp-detail-card.open .cp-topic-grid span{opacity:1;transform:translate3d(0,0,0)}.cp-detail-cta{white-space:nowrap}.cp-click-layer{position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden;contain:layout paint}.cp-cursor-glow{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:999px;background:radial-gradient(circle,rgba(45,212,191,.42),rgba(14,165,233,.16) 45%,transparent 72%);opacity:0;filter:blur(.2px);transform:translate3d(-80px,-80px,0) translate(-50%,-50%);transition:opacity .18s ease;will-change:transform,opacity}.cp-click-burst{position:absolute;left:var(--x);top:var(--y);width:0;height:0}.cp-click-ring{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:999px;border:2px solid rgba(13,148,136,.52);transform:translate(-50%,-50%) scale(.2);animation:cpClickRing .54s ease-out forwards}.cp-click-dot{position:absolute;left:0;top:0;width:var(--size);height:var(--size);border-radius:999px;background:var(--color);box-shadow:0 4px 12px rgba(13,148,136,.22);animation:cpClickDot .62s cubic-bezier(.16,1,.3,1) forwards}@keyframes cpClickRing{to{opacity:0;transform:translate(-50%,-50%) scale(3.6)}}@keyframes cpClickDot{0%{opacity:1;transform:translate(-50%,-50%) scale(.8)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.10)}}.cp-feature-strip{overflow:hidden;background:#073F3A;padding:12px 0}.cp-feature-track{display:flex;gap:54px;white-space:nowrap;animation:cpTicker 22s linear infinite}.cp-feature-track span{flex:0 0 auto;color:#8DDBD2;font-size:13px;font-weight:800}.cp-stats{background:#073F3A;color:#fff;padding:42px 0}.cp-stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}.cp-stat{text-align:center;padding:18px;border-right:1px solid rgba(255,255,255,.10)}.cp-stat:last-child{border-right:0}.cp-stat strong{display:block;font-size:clamp(34px,4vw,52px);line-height:1;color:#2DD4BF;letter-spacing:-2px}.cp-stat p{margin:8px 0 0;color:#8DDBD2;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1.2px}.cp-section{padding:72px 0}.cp-section-title{margin:12px 0 30px;max-width:720px;font-size:clamp(34px,4.4vw,50px);line-height:1.08;letter-spacing:-1.7px;color:#073F3A;font-weight:950}
-            
-            
-//             .cp-problem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:stretch}.cp-problem-grid>div{display:flex;min-width:0}.cp-problem-card,.cp-class-card,.cp-testimonial{position:relative;overflow:hidden;border-radius:24px;background:rgba(255,255,255,.82);border:1px solid rgba(13,148,136,.13);box-shadow:0 18px 48px rgba(13,148,136,.08);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.cp-problem-card:hover,.cp-class-card:hover,.cp-testimonial:hover{transform:translateY(-4px);border-color:rgba(13,148,136,.24);box-shadow:0 20px 46px rgba(13,148,136,.11)}.cp-problem-card{width:100%;min-height:178px;padding:28px 30px;display:flex;flex-direction:column;justify-content:flex-start}.cp-problem-card span{display:block;color:#0D9488;font-size:26px;font-weight:950;margin-bottom:18px;line-height:1}.cp-problem-card h3{margin:0 0 14px;font-size:18px;line-height:1.28;color:#073F3A}.cp-problem-card p{margin:0;color:#2D7A73;line-height:1.75;font-size:14px;max-width:92%}
-            
-            
-//             .cp-class-section{background:rgba(255,255,255,.55)}.cp-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:28px}.cp-section-head .cp-section-title{margin-bottom:0}.cp-class-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cp-class-card{padding:20px}.cp-class-icon{width:54px;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(13,148,136,.08);font-size:28px;margin-bottom:14px}.cp-class-tag{display:inline-flex;padding:4px 10px;border-radius:999px;color:#0D9488;background:rgba(13,148,136,.08);font-size:11px;font-weight:950;margin-bottom:10px}.cp-class-card h3{margin:0 0 8px;font-size:19px;line-height:1.22;color:#073F3A}.cp-class-card p{color:#2D7A73;margin:0 0 16px;font-size:13.5px;line-height:1.65}.cp-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}.cp-meta span{border-radius:999px;padding:5px 9px;background:rgba(13,148,136,.08);color:#0D9488;font-size:11px;font-weight:850}.cp-class-card ul{margin:0 0 18px;padding:16px 0 0;list-style:none;border-top:1px solid rgba(13,148,136,.12)}.cp-class-card li{color:#2D7A73;font-size:13px;padding:4px 0}.cp-class-card li:before{content:"→";color:#0D9488;font-weight:900;margin-right:8px}.cp-steps{background:#073F3A;color:#fff}.cp-steps .cp-section-title{color:#fff}.cp-steps .cp-section-label{background:rgba(45,212,191,.12);color:#2DD4BF;border-color:rgba(45,212,191,.18)}.cp-step-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.cp-step-grid:before{content:"";position:absolute;left:42px;right:42px;top:32px;height:2px;background:linear-gradient(90deg,#0D9488,#0EA5E9,#2DD4BF);opacity:.8;transform-origin:left;animation:cpPulseLine 4s ease-in-out infinite}.cp-step{position:relative;padding-top:72px}.cp-step-icon{position:absolute;top:0;left:0;z-index:1;width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0D9488,#0EA5E9);font-size:26px;box-shadow:0 0 0 8px #073F3A;transition:transform .22s ease}.cp-step:hover .cp-step-icon{transform:translateY(-5px) rotate(-3deg)}.cp-step small{color:#2DD4BF;font-weight:950;text-transform:uppercase;letter-spacing:1.5px}.cp-step h3{margin:8px 0;color:#fff;font-size:18px}.cp-step p{margin:0;color:#8DDBD2;line-height:1.65;font-size:13px}.cp-testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cp-testimonial{padding:26px}.cp-testimonial.featured{background:linear-gradient(135deg,#0D9488,#0EA5E9);color:#fff}.cp-avatar{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0D9488,#0EA5E9);color:#fff;font-weight:950;margin-bottom:16px}.cp-testimonial.featured .cp-avatar{background:rgba(255,255,255,.20)}.cp-testimonial p{margin:0;color:#2D7A73;font-size:15px;line-height:1.75}.cp-testimonial.featured p{color:#fff}.cp-cta{text-align:center;padding:70px 18px;background:linear-gradient(135deg,#0D9488,#0EA5E9);color:#fff}.cp-cta h2{margin:0 0 8px;font-size:clamp(32px,4vw,48px);letter-spacing:-1.5px}.cp-cta p{margin:0 0 28px;color:rgba(255,255,255,.78)}.cp-footer{background:#073F3A;color:#8DDBD2;padding:34px clamp(18px,4vw,48px);display:flex;justify-content:space-between;gap:18px;font-size:13px}.cp-footer strong{color:#fff}
-            
-            
-    
-//             .cp-page-wrap{padding:clamp(28px,4vw,46px) 0 clamp(50px,6vw,72px);min-height:calc(100vh - 138px);display:flex;align-items:flex-start;background:radial-gradient(circle at 14% 0%,rgba(45,212,191,.13),transparent 26%),radial-gradient(circle at 88% 4%,rgba(14,165,233,.10),transparent 28%),linear-gradient(180deg,rgba(240,253,250,.72),rgba(255,255,255,.96) 58%,#fff 100%)}
-//             .cp-auth-shell{display:flex;justify-content:center}.cp-form-card{position:relative;overflow:hidden;border-radius:22px;background:rgba(255,255,255,.86);border:1px solid rgba(13,148,136,.13);box-shadow:0 18px 46px rgba(15,118,110,.10);padding:clamp(22px,3vw,34px);backdrop-filter:blur(18px)}.cp-form-card:before{content:none}.cp-auth-card{width:min(430px,100%)}.cp-register-card{width:min(780px,100%)}.cp-career-card{width:min(920px,100%);margin:0 auto}.cp-form-head{position:relative;margin:0 0 22px}.cp-form-head .cp-section-label{padding:5px 12px;font-size:10px;font-weight:800;letter-spacing:.9px;background:rgba(13,148,136,.075);border-color:rgba(13,148,136,.14)}.cp-form-card h1{position:relative;margin:12px 0 0;color:#073F3A;font-size:clamp(26px,2.8vw,34px);line-height:1.15;letter-spacing:-.8px;font-weight:800}.cp-form-card h2{position:relative;margin:0;color:#073F3A;font-size:17px;line-height:1.25;letter-spacing:-.25px;font-weight:800}.cp-form-card p{position:relative;color:#3B8079;line-height:1.65;margin:0 0 18px;font-size:14px}.cp-form{position:relative;display:grid;gap:16px}.cp-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cp-field{display:grid;gap:7px}.cp-field.full,.cp-form-actions.full{grid-column:1/-1}.cp-field span{color:#104E48;font-size:12px;font-weight:700;letter-spacing:-.05px}.cp-field small{color:#5EAAA2;font-size:11px;font-weight:600}.cp-input{width:100%;min-height:46px;border:1px solid rgba(13,148,136,.18);border-radius:13px;background:rgba(255,255,255,.96);color:#073F3A;padding:12px 14px;outline:none;box-shadow:0 1px 0 rgba(13,148,136,.04);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}.cp-input::placeholder{color:#7CAEA9}.cp-input:focus{border-color:rgba(13,148,136,.56);box-shadow:0 0 0 4px rgba(45,212,191,.13);transform:translateY(-1px)}.cp-input:-webkit-autofill,.cp-input:-webkit-autofill:hover,.cp-input:-webkit-autofill:focus{-webkit-text-fill-color:#073F3A;box-shadow:0 0 0 1000px rgba(255,255,255,.96) inset,0 0 0 4px rgba(45,212,191,.10)!important;transition:background-color 9999s ease-out}.cp-textarea{min-height:104px;resize:vertical;line-height:1.55}.cp-submit-btn{width:fit-content;min-width:156px}.cp-form-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cp-link-btn,.cp-form-links button{border:0;background:transparent;color:#0D9488;font-size:13px;font-weight:700;cursor:pointer;padding:7px 0}.cp-link-btn:hover,.cp-form-links button:hover{text-decoration:underline}.cp-form-links{display:flex;justify-content:space-between;gap:16px;margin-top:18px;position:relative}.cp-form-links.single{justify-content:center}.cp-career-step{border:1px solid rgba(13,148,136,.12);background:rgba(255,255,255,.64);border-radius:18px;padding:18px;display:grid;gap:16px}.cp-step-heading{display:flex;align-items:center;gap:10px;margin:0}.cp-step-heading small{display:inline-flex;width:28px;height:28px;flex:0 0 28px;align-items:center;justify-content:center;border-radius:10px;background:rgba(13,148,136,.09);border:1px solid rgba(13,148,136,.14);color:#0D9488;font-size:12px;font-weight:800;margin:0}.cp-step-heading h2{margin:0;color:#073F3A}.cp-step-heading p{display:none}.cp-step-heading.split{display:flex;grid-template-columns:none;gap:10px;align-items:center}.cp-upload-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cp-file-drop{position:relative;display:grid;gap:6px;place-items:center;text-align:center;border:1.4px dashed rgba(13,148,136,.26);border-radius:16px;padding:20px 16px;background:rgba(255,255,255,.72);cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.cp-file-drop:hover{transform:translateY(-2px);border-color:rgba(13,148,136,.60);box-shadow:0 12px 28px rgba(13,148,136,.08)}.cp-file-drop strong{color:#073F3A;font-size:15px;font-weight:800}.cp-file-drop span{color:#0D9488;font-size:13px;font-weight:700}.cp-file-drop small{color:#5EAAA2;font-size:11px}.cp-file-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}.cp-form-note{padding:12px 14px;border-radius:14px;background:rgba(13,148,136,.06);border:1px solid rgba(13,148,136,.10);margin:0!important;font-weight:600;font-size:13px;color:#3B8079}
-    
-    
-//             .cp-account{position:relative}.cp-account-trigger{display:flex;align-items:center;gap:8px;max-width:min(310px,46vw);border:1px solid rgba(13,148,136,.18);background:rgba(255,255,255,.78);border-radius:999px;padding:7px 10px;color:#073F3A;font-weight:800;box-shadow:0 10px 24px rgba(13,148,136,.08);transition:.2s ease}.cp-account-trigger:hover{transform:translateY(-1px);border-color:rgba(13,148,136,.32)}.cp-account-avatar{width:28px;height:28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0D9488,#0EA5E9);color:#fff;font-size:12px;font-weight:950}.cp-account-email{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.cp-account-caret{color:#0D9488}.cp-account-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:200;width:260px;border-radius:18px;background:rgba(255,255,255,.96);border:1px solid rgba(13,148,136,.14);box-shadow:0 24px 60px rgba(15,118,110,.16);padding:10px;backdrop-filter:blur(18px);animation:cpFadeUp .18s ease both}.cp-account-head{padding:10px 11px 12px;border-bottom:1px solid rgba(13,148,136,.10);margin-bottom:6px}.cp-account-head strong{display:block;color:#073F3A;font-size:13px}.cp-account-head small{display:block;color:#5EAAA2;font-size:12px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cp-account-menu button{width:100%;border:0;background:transparent;color:#104E48;text-align:left;border-radius:12px;padding:10px 11px;font-size:13px;font-weight:800;transition:.18s ease}.cp-account-menu button:hover{background:rgba(13,148,136,.08);color:#0D9488}.cp-account-menu button.danger{color:#B42318}.cp-inline-message{grid-column:1/-1;margin:0!important;border-radius:13px;padding:11px 13px;font-size:13px;font-weight:750}.cp-inline-message.info{background:rgba(14,165,233,.08);color:#075985;border:1px solid rgba(14,165,233,.14)}.cp-inline-message.success{background:rgba(13,148,136,.08);color:#0F766E;border:1px solid rgba(13,148,136,.15)}.cp-inline-message.error{background:rgba(239,68,68,.07);color:#B42318;border:1px solid rgba(239,68,68,.12)}.cp-loader-block,.cp-empty-block{border-radius:24px;background:rgba(255,255,255,.84);border:1px solid rgba(13,148,136,.12);box-shadow:0 18px 46px rgba(13,148,136,.08);padding:34px;text-align:center;color:#2D7A73}.cp-loader-dot{display:inline-block;width:28px;height:28px;border-radius:999px;border:3px solid rgba(13,148,136,.12);border-top-color:#0D9488;animation:cpSpin .75s linear infinite}@keyframes cpSpin{to{transform:rotate(360deg)}}.cp-empty-block h3{margin:0 0 8px;color:#073F3A;font-size:22px}.cp-empty-block p{margin:0;color:#2D7A73}.cp-detail-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}.cp-detail-main-card,.cp-detail-side-card,.cp-module-card{border-radius:24px;background:rgba(255,255,255,.84);border:1px solid rgba(13,148,136,.13);box-shadow:0 18px 46px rgba(13,148,136,.08);padding:24px}.cp-detail-main-card{position:relative}.cp-share-icon-btn{position:absolute;right:18px;top:18px;z-index:3;width:42px;height:42px;border-radius:999px;border:1px solid rgba(13,148,136,.14);background:rgba(255,255,255,.94);box-shadow:0 12px 30px rgba(7,63,58,.13);display:inline-flex;align-items:center;justify-content:center;color:#0D9488;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}.cp-share-icon-btn:hover{transform:translateY(-2px) scale(1.03);background:#fff;border-color:rgba(13,148,136,.28);box-shadow:0 18px 42px rgba(7,63,58,.18)}.cp-share-icon-btn svg{width:19px;height:19px;fill:currentColor}.cp-card-share-icon-btn{right:14px;top:14px;width:36px;height:36px}.cp-card-share-icon-btn svg{width:16px;height:16px}.cp-detail-main-card>p{color:#2D7A73;line-height:1.75;margin:10px 0 18px}.cp-detail-main-card h3,.cp-detail-side-card h3{margin:24px 0 12px;color:#073F3A;font-size:18px}.cp-detail-side-card{position:sticky;top:90px}.cp-detail-side-card p{font-size:14px;line-height:1.6;color:#2D7A73;margin:0 0 12px}.cp-detail-topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cp-detail-topic-list span{border-radius:14px;background:rgba(13,148,136,.07);border:1px solid rgba(13,148,136,.11);color:#0F766E;font-size:13px;font-weight:800;padding:10px 12px}.cp-module-list{display:grid;gap:12px}.cp-module-card{padding:18px;box-shadow:none;background:rgba(255,255,255,.66)}.cp-module-card strong{display:block;color:#073F3A;margin-bottom:6px}.cp-module-card p{margin:0 0 8px;color:#2D7A73;font-size:13px}.cp-module-card ul{margin:8px 0 0;padding-left:20px;color:#2D7A73;font-size:13px;line-height:1.7}.cp-small-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:10px 14px;font-size:12px}.cp-my-class-grid .cp-class-card{display:flex;flex-direction:column}.cp-my-class-grid .cp-form-actions{margin-top:auto}.cp-card-alert{grid-column:1/-1}.cp-session-filter{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}.cp-session-filter .cp-input{max-width:360px}.cp-live-error{margin-bottom:16px}
-    
-//             .cp-masterclasses-page,.cp-detail-page-wrap,.cp-my-classes-page{padding-top:46px}.cp-masterclasses-page .cp-section-title,.cp-detail-page-wrap .cp-section-title,.cp-my-classes-page .cp-section-title{margin-bottom:24px}.cp-scroll-sentinel{min-height:54px;display:flex;align-items:center;justify-content:center;margin:16px 0 2px;color:#2D7A73;font-size:13px;font-weight:850}.cp-scroll-sentinel .cp-loader-block{width:100%;box-shadow:none;background:transparent;border:0;padding:16px}.cp-session-filter{align-items:center}.cp-session-filter small{color:#5EAAA2;font-size:12px;font-weight:800}.cp-class-card[role="button"],.cp-my-class-card{cursor:pointer}.cp-detail-action-stack{display:grid;gap:10px;margin-top:12px}.cp-detail-action-stack .cp-btn{width:100%;text-align:center;text-decoration:none}.cp-enrolled-box{display:grid;grid-template-columns:minmax(150px,.42fr) 1fr;gap:14px;align-items:center;margin:18px 0 4px;border-radius:18px;border:1px solid rgba(13,148,136,.13);background:linear-gradient(135deg,rgba(13,148,136,.08),rgba(14,165,233,.06));padding:14px}.cp-enrolled-box small,.cp-my-class-registered small,.cp-response-grid span{display:block;color:#5EAAA2;font-size:10px;font-weight:950;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}.cp-enrolled-box strong,.cp-my-class-registered strong,.cp-response-grid strong{display:block;color:#073F3A;font-size:14px;line-height:1.35}.cp-enrolled-box span{display:block;color:#0D9488;font-size:11px;font-weight:850;margin-top:3px}.cp-enrolled-box p{margin:0;color:#2D7A73;font-size:13px;line-height:1.55}.cp-response-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cp-response-grid div,.cp-my-class-registered{border-radius:14px;background:rgba(13,148,136,.06);border:1px solid rgba(13,148,136,.10);padding:11px 12px}.cp-my-class-card{display:flex;flex-direction:column;min-height:100%;padding-top:22px}.cp-my-class-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.cp-my-class-actions .cp-small-link{flex:1 1 110px}.cp-my-class-card:focus-visible,.cp-class-card[role="button"]:focus-visible{outline:3px solid rgba(13,148,136,.28);outline-offset:4px}
-    
-//             .cp-dynamic-enroll-form{max-width:760px;margin:0 auto;border-radius:24px;background:rgba(255,255,255,.9);border:1px solid rgba(13,148,136,.13);box-shadow:0 22px 60px rgba(13,148,136,.11);padding:clamp(20px,3vw,30px)}.cp-dynamic-form-head{grid-column:1/-1;margin-bottom:4px}.cp-dynamic-form-head h3{margin:10px 0 4px;color:#073F3A;font-size:22px}.cp-dynamic-form-head p{margin:0;color:#2D7A73;font-size:13px}.cp-login-hint{grid-column:1/-1;border-radius:14px;background:rgba(14,165,233,.07);border:1px solid rgba(14,165,233,.12);color:#075985;padding:11px 13px;font-size:13px;font-weight:750}.cp-login-hint button{border:0;background:transparent;color:#0D9488;font-weight:900;cursor:pointer;padding:0}.cp-field-error{color:#B42318!important;font-weight:750}.cp-password-strength{display:inline-flex;width:max-content;border-radius:999px;padding:5px 9px;background:rgba(217,119,6,.08);color:#B45309!important;border:1px solid rgba(217,119,6,.16);font-size:11px!important;font-weight:850!important}.cp-password-strength.strong{background:rgba(13,148,136,.08);color:#0F766E!important;border-color:rgba(13,148,136,.16)}.cp-radio-list{display:grid;gap:8px}.cp-radio-list label,.cp-checkbox-line{display:flex;align-items:center;gap:9px;border:1px solid rgba(13,148,136,.12);border-radius:13px;background:rgba(255,255,255,.76);padding:10px 12px;color:#104E48;font-size:13px;font-weight:750}.cp-radio-list input,.cp-checkbox-line input{accent-color:#0D9488}.cp-detail-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 4px}.cp-detail-stat-grid div{border-radius:16px;background:rgba(13,148,136,.06);border:1px solid rgba(13,148,136,.10);padding:13px}.cp-detail-stat-grid span{display:block;color:#5EAAA2;font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}.cp-detail-stat-grid strong{display:block;color:#073F3A;font-size:15px;font-weight:950}.cp-hot-point-list span{background:rgba(13,148,136,.075)}.cp-muted-text{color:#2D7A73!important}.cp-form-field-preview{display:flex;gap:8px;flex-wrap:wrap}.cp-form-field-preview span{border-radius:999px;background:rgba(13,148,136,.07);border:1px solid rgba(13,148,136,.12);color:#0F766E;font-size:12px;font-weight:850;padding:8px 11px}.cp-trainer-list{display:grid;gap:10px;margin:14px 0 16px}.cp-trainer-card{display:grid;grid-template-columns:44px 1fr;gap:11px;align-items:center;border-radius:16px;background:rgba(13,148,136,.055);border:1px solid rgba(13,148,136,.10);padding:10px}.cp-trainer-card img,.cp-trainer-card>span{width:44px;height:44px;border-radius:14px;object-fit:cover}.cp-trainer-card>span{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0D9488,#0EA5E9);color:#fff;font-weight:950}.cp-trainer-card small{display:block;color:#5EAAA2;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.7px}.cp-trainer-card strong{display:block;color:#073F3A;font-size:13px;line-height:1.25}.cp-trainer-card em{display:block;color:#2D7A73;font-size:11px;font-style:normal;text-transform:capitalize;margin-top:2px}.cp-enroll-form-shell{padding-top:24px;scroll-margin-top:92px}.cp-inquiry-overlay{position:fixed;inset:0;z-index:180;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(7,63,58,.30);backdrop-filter:blur(9px) saturate(120%)}.cp-inquiry-card{position:relative;width:min(560px,calc(100vw - 28px));display:grid;grid-template-columns:1fr;gap:16px;border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,253,250,.96));border:1px solid rgba(13,148,136,.18);box-shadow:0 30px 90px rgba(7,63,58,.28);padding:28px;overflow:hidden;animation:cpInquiryPop .22s ease-out}.cp-inquiry-card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 10% 0%,rgba(45,212,191,.22),transparent 34%),radial-gradient(circle at 100% 100%,rgba(14,165,233,.13),transparent 32%)}.cp-inquiry-card:after{content:"";position:absolute;left:28px;right:28px;top:0;height:4px;border-radius:0 0 999px 999px;background:linear-gradient(90deg,#0D9488,#0EA5E9)}@keyframes cpInquiryPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}.cp-inquiry-close{position:absolute;right:16px;top:16px;z-index:2;width:38px;height:38px;border-radius:999px;border:1px solid rgba(13,148,136,.16);background:rgba(255,255,255,.90);color:#0D9488;font-size:24px;font-weight:950;line-height:1;cursor:pointer;box-shadow:0 10px 28px rgba(7,63,58,.09);transition:.18s ease}.cp-inquiry-close:hover{transform:rotate(90deg) scale(1.04);background:#0D9488;color:#fff}.cp-inquiry-copy,.cp-inquiry-form{position:relative;z-index:1}.cp-inquiry-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 46px 0}.cp-inquiry-copy .cp-section-label{font-size:10px;padding:8px 14px}.cp-inquiry-copy h2{margin:12px 0 7px;color:#073F3A;font-size:28px;line-height:1.08;letter-spacing:-.9px}.cp-inquiry-copy p{margin:0;color:#2D7A73;font-size:14px;line-height:1.55}.cp-inquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cp-inquiry-form label{display:grid;gap:7px;color:#104E48;font-size:12px;font-weight:900}.cp-inquiry-form label.full,.cp-inquiry-error,.cp-inquiry-actions{grid-column:1/-1}.cp-inquiry-form .cp-input{min-height:46px;border-radius:15px;background:rgba(255,255,255,.88);border-color:rgba(13,148,136,.17);box-shadow:0 10px 26px rgba(13,148,136,.055)}.cp-inquiry-form .cp-input:focus{border-color:rgba(13,148,136,.45);box-shadow:0 0 0 4px rgba(13,148,136,.08),0 14px 30px rgba(13,148,136,.08)}.cp-inquiry-form .cp-textarea{min-height:92px;resize:vertical}.cp-inquiry-error{margin:0;border-radius:14px;background:rgba(239,68,68,.07);color:#B42318;border:1px solid rgba(239,68,68,.12);padding:10px 12px;font-size:12px;font-weight:800}.cp-inquiry-actions{display:flex;gap:10px;align-items:center;justify-content:center;padding-top:2px}.cp-inquiry-actions .cp-btn{padding:12px 22px;font-size:12px;min-width:116px}
-//             @media(max-width:640px){.cp-share-icon-btn{right:14px;top:14px;width:38px;height:38px}.cp-detail-main-card{padding-top:60px}}
-//             @media(max-width:900px){.cp-hero-grid,.cp-class-grid,.cp-testimonial-grid,.cp-detail-layout{grid-template-columns:1fr}.cp-detail-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-stats-grid,.cp-problem-grid,.cp-step-grid{grid-template-columns:repeat(2,1fr)}.cp-step-grid:before{display:none}.cp-nav{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:12px}.cp-nav-links{order:3;width:100%;justify-content:center}.cp-form-grid,.cp-upload-grid,.cp-inquiry-card,.cp-inquiry-form{grid-template-columns:1fr}}
-//             @media(max-width:560px){.cp-nav{align-items:flex-start}.cp-detail-stat-grid{grid-template-columns:1fr}.cp-nav-links{justify-content:flex-start;overflow:auto}.cp-nav-actions{flex-direction:column;align-items:stretch;width:100%}.cp-nav-secondary,.cp-nav-primary{padding:9px 13px}.cp-hero{padding-top:42px}.cp-hero h1{letter-spacing:-2px}.cp-stats-grid,.cp-problem-grid,.cp-step-grid,.cp-skill-board{grid-template-columns:1fr}.cp-section-head{align-items:flex-start;flex-direction:column}.cp-footer{flex-direction:column}.cp-float-pill{display:none}.cp-topic-grid,.cp-detail-topic-list,.cp-response-grid,.cp-enrolled-box{grid-template-columns:1fr}.cp-topic-grid,.cp-detail-topic-list{padding:0 22px 22px}.cp-detail-head{grid-template-columns:1fr;padding:22px 22px 14px}.cp-detail-meta-box{align-items:flex-start}.cp-detail-meta{justify-content:flex-start}.cp-inquiry-overlay{padding:12px}.cp-inquiry-card{padding:18px;border-radius:22px}.cp-inquiry-copy h2{font-size:23px}}
-//             @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}.cp-click-layer{display:none!important}}
-//           `}</style>
-//       );
-// }
-
-
 export function CrystalStyles() {
   return (
     <style>{`
       :root {
-        --forest-950: #142d27;
-        --forest-900: #1b3f35;
-        --forest-800: #235347;
-        --forest-700: #2f6758;
-        --sage-600: #6f967a;
-        --sage-500: #8eb69b;
-        --sage-300: #bfd4c5;
-        --mint-100: #e7f1e8;
-        --paper: #f7faf5;
-        --ivory: #fffdf7;
-        --ink: #16221d;
-        --muted: #66786f;
-        --line: rgba(35, 83, 71, 0.14);
-        --line-strong: rgba(35, 83, 71, 0.24);
-        --shadow-sm: 0 12px 30px rgba(20, 45, 39, 0.08);
-        --shadow-md: 0 22px 60px rgba(20, 45, 39, 0.12);
-        --shadow-lg: 0 34px 100px rgba(20, 45, 39, 0.18);
+        --forest-950: var(--brand-black);
+        --forest-900: var(--brand-black-soft);
+        --forest-800: var(--brand-orange);
+        --forest-700: var(--brand-orange-hover);
+        --sage-600: var(--brand-orange-muted);
+        --sage-500: var(--brand-orange-soft);
+        --sage-300: var(--accent-border);
+        --mint-100: var(--accent-subtle);
+        --paper: var(--page-bg);
+        --ivory: #ffffff;
+        --ink: var(--text-primary);
+        --muted: var(--text-muted);
+        --line: rgba(255,106,0,0.14);
+        --line-strong: rgba(255,106,0,0.24);
+        --shadow-sm: 0 12px 30px rgba(17,17,17,0.08);
+        --shadow-md: 0 22px 60px rgba(17,17,17,0.12);
+        --shadow-lg: 0 34px 100px rgba(17,17,17,0.18);
         --radius-xl: 28px;
         --radius-lg: 22px;
         --radius-md: 16px;
@@ -188,12 +49,12 @@ export function CrystalStyles() {
         isolation: isolate;
         min-height: 100vh;
         color: var(--ink);
-        font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui,
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui,
           -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         background:
-          radial-gradient(circle at 12% -10%, rgba(142, 182, 155, .28), transparent 34%),
-          radial-gradient(circle at 92% 4%, rgba(35, 83, 71, .10), transparent 32%),
-          linear-gradient(180deg, var(--paper) 0%, #fbfdf9 48%, #ffffff 100%);
+          radial-gradient(circle at 12% -10%, rgba(255,138,61,.28), transparent 34%),
+          radial-gradient(circle at 92% 4%, rgba(255,106,0,.10), transparent 32%),
+          linear-gradient(180deg, var(--paper) 0%, var(--surface-2) 48%, var(--surface-1) 100%);
         overflow-x: hidden;
       }
 
@@ -204,11 +65,11 @@ export function CrystalStyles() {
         z-index: -2;
         pointer-events: none;
         background:
-          linear-gradient(128deg, transparent 0 30%, rgba(142,182,155,.34) 36%, rgba(255,253,247,.20) 41%, transparent 52%),
-          radial-gradient(ellipse at 13% 82%, rgba(20,45,39,.46), transparent 34%),
-          radial-gradient(ellipse at 82% 18%, rgba(255,253,247,.26), transparent 30%),
-          repeating-linear-gradient(90deg, rgba(255,253,247,.10) 0 2px, rgba(20,45,39,.11) 2px 3px, transparent 3px 15px),
-          linear-gradient(135deg, #142d27 0%, #235347 48%, #8eb69b 100%);
+          linear-gradient(128deg, transparent 0 30%, rgba(255,138,61,.34) 36%, color-mix(in srgb, var(--surface-1) 20%, transparent) 41%, transparent 52%),
+          radial-gradient(ellipse at 13% 82%, rgba(17,17,17,.46), transparent 34%),
+          radial-gradient(ellipse at 82% 18%, color-mix(in srgb, var(--surface-1) 26%, transparent), transparent 30%),
+          repeating-linear-gradient(90deg, color-mix(in srgb, var(--surface-1) 10%, transparent) 0 2px, rgba(17,17,17,.11) 2px 3px, transparent 3px 15px),
+          linear-gradient(135deg, var(--brand-black) 0%, var(--brand-orange) 48%, var(--brand-orange-soft) 100%);
         opacity: .13;
         filter: saturate(.9) contrast(1.08);
       }
@@ -220,8 +81,8 @@ export function CrystalStyles() {
         z-index: -1;
         pointer-events: none;
         background:
-          radial-gradient(circle at 50% 0%, rgba(255,253,247,.64), transparent 38%),
-          linear-gradient(180deg, rgba(247,250,245,.88), rgba(247,250,245,.74) 40%, rgba(255,255,255,.92));
+          radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--surface-1) 64%, transparent), transparent 38%),
+          linear-gradient(180deg, color-mix(in srgb, var(--page-bg) 88%, transparent), color-mix(in srgb, var(--page-bg) 74%, transparent) 40%, color-mix(in srgb, var(--surface-1) 92%, transparent));
       }
 
       .cp-hero-copy h1,
@@ -236,7 +97,7 @@ export function CrystalStyles() {
       .cp-learning-card h3,
       .cp-problem-card h3,
       .cp-testimonial h3 {
-        font-family: "Fraunces", Georgia, serif;
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
       }
 
       .cp-container {
@@ -254,15 +115,15 @@ export function CrystalStyles() {
         align-items: center;
         justify-content: space-between;
         gap: 18px;
-        background: rgba(247, 250, 245, .78);
-        border-bottom: 1px solid rgba(35, 83, 71, .12);
+        background: color-mix(in srgb, var(--page-bg) 78%, transparent);
+        border-bottom: 1px solid rgba(255,106,0,.12);
         backdrop-filter: blur(24px) saturate(130%);
       }
 
       .cp-logo {
         border: 0;
         background: transparent;
-        color: var(--forest-950);
+        color: var(--text-strong);
         cursor: pointer;
         display: inline-flex;
         align-items: center;
@@ -279,9 +140,9 @@ export function CrystalStyles() {
         justify-content: center;
         color: var(--ivory);
         background:
-          linear-gradient(145deg, rgba(255,255,255,.10), transparent),
+          linear-gradient(145deg, color-mix(in srgb, var(--surface-1) 10%, transparent), transparent),
           var(--forest-800);
-        box-shadow: 0 14px 30px rgba(35,83,71,.22);
+        box-shadow: 0 14px 30px rgba(255,106,0,.22);
         font-weight: 950;
       }
 
@@ -320,7 +181,7 @@ export function CrystalStyles() {
       .cp-nav-link.is-active,
       .cp-nav-links button:hover {
         color: var(--forest-800);
-        background: rgba(35, 83, 71, .07);
+        background: rgba(255,106,0,.07);
       }
 
       .cp-nav-primary,
@@ -343,12 +204,12 @@ export function CrystalStyles() {
         background: var(--forest-800);
         padding: 11px 22px;
         font-size: 13px;
-        box-shadow: 0 16px 36px rgba(35, 83, 71, .22);
+        box-shadow: 0 16px 36px rgba(255,106,0,.22);
       }
 
       .cp-nav-secondary {
         color: var(--forest-800);
-        background: rgba(255, 253, 247, .88);
+        background: color-mix(in srgb, var(--surface-1) 88%, transparent);
         border: 1px solid var(--line);
         padding: 10px 18px;
         font-size: 13px;
@@ -370,10 +231,10 @@ export function CrystalStyles() {
         gap: 9px;
         max-width: min(320px, 48vw);
         border: 1px solid var(--line);
-        background: rgba(255, 253, 247, .9);
+        background: color-mix(in srgb, var(--surface-1) 90%, transparent);
         border-radius: 999px;
         padding: 7px 11px 7px 7px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         cursor: pointer;
         font-weight: 850;
         box-shadow: var(--shadow-sm);
@@ -416,7 +277,7 @@ export function CrystalStyles() {
         z-index: 300;
         width: 270px;
         border-radius: 22px;
-        background: rgba(255, 253, 247, .96);
+        background: color-mix(in srgb, var(--surface-1) 96%, transparent);
         border: 1px solid var(--line);
         box-shadow: var(--shadow-lg);
         padding: 10px;
@@ -431,7 +292,7 @@ export function CrystalStyles() {
 
       .cp-account-head strong {
         display: block;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 13px;
       }
 
@@ -449,7 +310,7 @@ export function CrystalStyles() {
         width: 100%;
         border: 0;
         background: transparent;
-        color: var(--forest-900);
+        color: var(--text-primary);
         text-align: left;
         border-radius: 14px;
         padding: 11px 12px;
@@ -460,7 +321,7 @@ export function CrystalStyles() {
       }
 
       .cp-account-menu button:hover {
-        background: rgba(35, 83, 71, .07);
+        background: rgba(255,106,0,.07);
         color: var(--forest-800);
       }
 
@@ -479,8 +340,8 @@ export function CrystalStyles() {
         width: fit-content;
         border-radius: 999px;
         padding: 7px 14px;
-        border: 1px solid rgba(142, 182, 155, .34);
-        background: rgba(231, 241, 232, .75);
+        border: 1px solid rgba(255,138,61,.34);
+        background: color-mix(in srgb, var(--accent-subtle) 75%, transparent);
         color: var(--forest-800);
         font-size: 11px;
         font-weight: 950;
@@ -491,7 +352,7 @@ export function CrystalStyles() {
       .cp-section-title {
         margin: 14px 0 30px;
         max-width: 790px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: clamp(36px, 4.5vw, 60px);
         line-height: 1.02;
         letter-spacing: -2px;
@@ -512,7 +373,7 @@ export function CrystalStyles() {
         right: -260px;
         top: -260px;
         border-radius: 999px;
-        background: radial-gradient(circle, rgba(142, 182, 155, .40), transparent 64%);
+        background: radial-gradient(circle, rgba(255,138,61,.40), transparent 64%);
         pointer-events: none;
         animation: cpGlow 8s ease-in-out infinite;
       }
@@ -522,7 +383,7 @@ export function CrystalStyles() {
         position: absolute;
         inset: auto 0 0;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(35,83,71,.18), transparent);
+        background: linear-gradient(90deg, transparent, rgba(255,106,0,.18), transparent);
       }
 
       .cp-hero-grid {
@@ -537,7 +398,7 @@ export function CrystalStyles() {
       .cp-hero-copy h1 {
         margin: 24px 0 22px;
         max-width: 820px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: clamp(50px, 6.4vw, 86px);
         line-height: .94;
         letter-spacing: -3.8px;
@@ -578,23 +439,23 @@ export function CrystalStyles() {
       .cp-btn-solid {
         color: var(--ivory);
         background: var(--forest-800);
-        box-shadow: 0 18px 42px rgba(35, 83, 71, .24);
+        box-shadow: 0 18px 42px rgba(255,106,0,.24);
       }
 
       .cp-btn-solid:hover {
         background: var(--forest-900);
-        box-shadow: 0 24px 54px rgba(35, 83, 71, .28);
+        box-shadow: 0 24px 54px rgba(255,106,0,.28);
       }
 
       .cp-btn-light {
         color: var(--forest-800);
-        background: rgba(255, 253, 247, .86);
+        background: color-mix(in srgb, var(--surface-1) 86%, transparent);
         border: 1px solid var(--line);
-        box-shadow: 0 12px 28px rgba(20, 45, 39, .06);
+        box-shadow: 0 12px 28px rgba(17,17,17,.06);
       }
 
       .cp-btn-light:hover {
-        background: var(--ivory);
+        background: var(--surface-1);
         border-color: var(--line-strong);
       }
 
@@ -607,7 +468,7 @@ export function CrystalStyles() {
 
       .cp-hero-proof span {
         border: 1px solid var(--line);
-        background: rgba(255, 253, 247, .72);
+        background: color-mix(in srgb, var(--surface-1) 72%, transparent);
         color: var(--forest-800);
         border-radius: 999px;
         padding: 8px 12px;
@@ -637,10 +498,10 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(128deg, transparent 0 30%, rgba(142,182,155,.54) 36%, rgba(255,253,247,.24) 41%, transparent 52%),
-          radial-gradient(ellipse at 14% 84%, rgba(20,45,39,.58), transparent 34%),
-          repeating-linear-gradient(90deg, rgba(255,253,247,.16) 0 2px, rgba(20,45,39,.18) 2px 3px, transparent 3px 15px),
-          linear-gradient(135deg, #142d27 0%, #235347 50%, #8eb69b 100%);
+          linear-gradient(128deg, transparent 0 30%, rgba(255,138,61,.54) 36%, color-mix(in srgb, var(--surface-1) 24%, transparent) 41%, transparent 52%),
+          radial-gradient(ellipse at 14% 84%, rgba(17,17,17,.58), transparent 34%),
+          repeating-linear-gradient(90deg, color-mix(in srgb, var(--surface-1) 16%, transparent) 0 2px, rgba(17,17,17,.18) 2px 3px, transparent 3px 15px),
+          linear-gradient(135deg, var(--brand-black) 0%, var(--brand-orange) 50%, var(--brand-orange-soft) 100%);
         opacity: .95;
       }
 
@@ -648,7 +509,7 @@ export function CrystalStyles() {
         content: "";
         position: absolute;
         inset: 1px;
-        border: 1px solid rgba(255,253,247,.22);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 22%, transparent);
         border-radius: inherit;
         pointer-events: none;
       }
@@ -658,8 +519,8 @@ export function CrystalStyles() {
         width: min(calc(100% - 58px), 430px);
         border-radius: 34px;
         background:
-          linear-gradient(145deg, rgba(255,253,247,.96), rgba(231,241,232,.88));
-        border: 1px solid rgba(255, 253, 247, .48);
+          linear-gradient(145deg, color-mix(in srgb, var(--surface-1) 96%, transparent), color-mix(in srgb, var(--accent-subtle) 88%, transparent));
+        border: 1px solid color-mix(in srgb, var(--surface-1) 48%, transparent);
         box-shadow: var(--shadow-lg);
         overflow: hidden;
         z-index: 3;
@@ -675,8 +536,8 @@ export function CrystalStyles() {
         inset: 0;
         pointer-events: none;
         background:
-          radial-gradient(circle at 15% 0%, rgba(142,182,155,.32), transparent 34%),
-          linear-gradient(180deg, transparent, rgba(35,83,71,.04));
+          radial-gradient(circle at 15% 0%, rgba(255,138,61,.32), transparent 34%),
+          linear-gradient(180deg, transparent, rgba(255,106,0,.04));
       }
 
       .cp-dashboard-main > * {
@@ -712,7 +573,7 @@ export function CrystalStyles() {
 
       .cp-dashboard-main h3 {
         margin: 0 0 24px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 34px;
         line-height: 1.05;
         letter-spacing: -1px;
@@ -721,7 +582,7 @@ export function CrystalStyles() {
       .cp-dashboard-meter {
         height: 11px;
         border-radius: 999px;
-        background: rgba(35,83,71,.09);
+        background: rgba(255,106,0,.09);
         overflow: hidden;
         margin-bottom: 22px;
       }
@@ -741,7 +602,7 @@ export function CrystalStyles() {
 
       .cp-dashboard-grid div {
         border: 1px solid var(--line);
-        background: rgba(255,253,247,.72);
+        background: color-mix(in srgb, var(--surface-1) 72%, transparent);
         border-radius: 18px;
         padding: 14px;
       }
@@ -749,7 +610,7 @@ export function CrystalStyles() {
       .cp-dashboard-grid strong {
         display: block;
         margin-top: 5px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 15px;
       }
 
@@ -758,8 +619,8 @@ export function CrystalStyles() {
         z-index: 4;
         max-width: 245px;
         border-radius: 22px;
-        border: 1px solid rgba(255, 253, 247, .28);
-        background: rgba(20, 45, 39, .88);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 28%, transparent);
+        background: rgba(17,17,17,.88);
         color: var(--ivory);
         padding: 16px 18px;
         box-shadow: var(--shadow-md);
@@ -775,7 +636,7 @@ export function CrystalStyles() {
       }
 
       .cp-floating-card small {
-        color: rgba(255,253,247,.68);
+        color: color-mix(in srgb, var(--surface-1) 68%, transparent);
       }
 
       .cp-floating-card-one {
@@ -792,7 +653,7 @@ export function CrystalStyles() {
       .cp-feature-strip {
         overflow: hidden;
         background: var(--forest-950);
-        border-block: 1px solid rgba(255,253,247,.08);
+        border-block: 1px solid color-mix(in srgb, var(--surface-1) 8%, transparent);
         padding: 13px 0;
       }
 
@@ -820,7 +681,7 @@ export function CrystalStyles() {
       .cp-stats-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        border: 1px solid rgba(255,253,247,.08);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 8%, transparent);
         border-radius: 28px;
         overflow: hidden;
       }
@@ -828,8 +689,8 @@ export function CrystalStyles() {
       .cp-stat {
         padding: 26px 18px;
         text-align: center;
-        border-right: 1px solid rgba(255,253,247,.08);
-        background: rgba(255,253,247,.02);
+        border-right: 1px solid color-mix(in srgb, var(--surface-1) 8%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 2%, transparent);
       }
 
       .cp-stat:last-child {
@@ -846,7 +707,7 @@ export function CrystalStyles() {
 
       .cp-stat p {
         margin: 10px 0 0;
-        color: rgba(255,253,247,.64);
+        color: color-mix(in srgb, var(--surface-1) 64%, transparent);
         font-size: 11px;
         font-weight: 900;
         text-transform: uppercase;
@@ -855,7 +716,7 @@ export function CrystalStyles() {
 
       .cp-intro-section {
         background:
-          radial-gradient(circle at 8% 0%, rgba(142,182,155,.18), transparent 32%);
+          radial-gradient(circle at 8% 0%, rgba(255,138,61,.18), transparent 32%);
       }
 
       .cp-learning-grid,
@@ -892,7 +753,7 @@ export function CrystalStyles() {
       .cp-empty-block {
         position: relative;
         border: 1px solid var(--line);
-        background: rgba(255, 253, 247, .78);
+        background: color-mix(in srgb, var(--surface-1) 78%, transparent);
         border-radius: var(--radius-xl);
         box-shadow: var(--shadow-sm);
         backdrop-filter: blur(18px);
@@ -926,8 +787,8 @@ export function CrystalStyles() {
       .cp-problem-card span {
         display: inline-flex;
         color: var(--forest-800);
-        background: rgba(142, 182, 155, .18);
-        border: 1px solid rgba(142, 182, 155, .28);
+        background: rgba(255,138,61,.18);
+        border: 1px solid rgba(255,138,61,.28);
         border-radius: 999px;
         padding: 7px 11px;
         font-size: 12px;
@@ -940,7 +801,7 @@ export function CrystalStyles() {
       .cp-class-card h3,
       .cp-testimonial h3 {
         margin: 0 0 10px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 21px;
         line-height: 1.18;
         letter-spacing: -.4px;
@@ -974,7 +835,7 @@ export function CrystalStyles() {
 
       .cp-class-section {
         background:
-          linear-gradient(180deg, rgba(231,241,232,.42), rgba(255,255,255,.66));
+          linear-gradient(180deg, color-mix(in srgb, var(--accent-subtle) 42%, transparent), color-mix(in srgb, var(--surface-1) 66%, transparent));
       }
 
       .cp-detail-stack {
@@ -987,7 +848,7 @@ export function CrystalStyles() {
         overflow: hidden;
         border-radius: 32px;
         border: 1px solid var(--line);
-        background: rgba(255,253,247,.82);
+        background: color-mix(in srgb, var(--surface-1) 82%, transparent);
         color: var(--ink);
         box-shadow: var(--shadow-sm);
         cursor: pointer;
@@ -1003,8 +864,8 @@ export function CrystalStyles() {
         inset: 0;
         pointer-events: none;
         background:
-          radial-gradient(circle at 0% 0%, rgba(142,182,155,.20), transparent 30%),
-          linear-gradient(135deg, rgba(255,253,247,.84), rgba(231,241,232,.44));
+          radial-gradient(circle at 0% 0%, rgba(255,138,61,.20), transparent 30%),
+          linear-gradient(135deg, color-mix(in srgb, var(--surface-1) 84%, transparent), color-mix(in srgb, var(--accent-subtle) 44%, transparent));
       }
 
       .cp-detail-card:before {
@@ -1031,8 +892,8 @@ export function CrystalStyles() {
 
       .cp-detail-card.open .cp-detail-card-bg {
         background:
-          linear-gradient(128deg, transparent 0 30%, rgba(142,182,155,.34) 36%, rgba(255,253,247,.16) 41%, transparent 52%),
-          repeating-linear-gradient(90deg, rgba(255,253,247,.10) 0 2px, rgba(20,45,39,.18) 2px 3px, transparent 3px 15px),
+          linear-gradient(128deg, transparent 0 30%, rgba(255,138,61,.34) 36%, color-mix(in srgb, var(--surface-1) 16%, transparent) 41%, transparent 52%),
+          repeating-linear-gradient(90deg, color-mix(in srgb, var(--surface-1) 10%, transparent) 0 2px, rgba(17,17,17,.18) 2px 3px, transparent 3px 15px),
           linear-gradient(135deg, var(--forest-950), var(--forest-800));
       }
 
@@ -1052,8 +913,8 @@ export function CrystalStyles() {
         border-radius: 999px;
         padding: 6px 11px;
         color: var(--forest-800);
-        background: rgba(142,182,155,.16);
-        border: 1px solid rgba(142,182,155,.28);
+        background: rgba(255,138,61,.16);
+        border: 1px solid rgba(255,138,61,.28);
         font-size: 11px;
         font-weight: 950;
         margin-bottom: 11px;
@@ -1061,13 +922,13 @@ export function CrystalStyles() {
 
       .cp-detail-card.open .cp-class-tag {
         color: var(--ivory);
-        background: rgba(255,253,247,.14);
-        border-color: rgba(255,253,247,.22);
+        background: color-mix(in srgb, var(--surface-1) 14%, transparent);
+        border-color: color-mix(in srgb, var(--surface-1) 22%, transparent);
       }
 
       .cp-detail-copy h3 {
         margin: 0 0 8px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 27px;
         line-height: 1.12;
         letter-spacing: -.7px;
@@ -1086,7 +947,7 @@ export function CrystalStyles() {
       }
 
       .cp-detail-card.open .cp-detail-copy p {
-        color: rgba(255,253,247,.72);
+        color: color-mix(in srgb, var(--surface-1) 72%, transparent);
       }
 
       .cp-detail-meta-box {
@@ -1111,7 +972,7 @@ export function CrystalStyles() {
       .cp-meta span {
         border-radius: 999px;
         padding: 6px 10px;
-        background: rgba(142,182,155,.14);
+        background: rgba(255,138,61,.14);
         color: var(--forest-800);
         font-size: 11px;
         font-weight: 850;
@@ -1120,8 +981,8 @@ export function CrystalStyles() {
       .cp-detail-card.open .cp-meta span,
       .open-meta span {
         color: var(--ivory);
-        background: rgba(255,253,247,.16);
-        border: 1px solid rgba(255,253,247,.16);
+        background: color-mix(in srgb, var(--surface-1) 16%, transparent);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 16%, transparent);
       }
 
       .cp-detail-toggle {
@@ -1130,7 +991,7 @@ export function CrystalStyles() {
         height: 44px;
         border: 1px solid var(--line);
         border-radius: 999px;
-        background: rgba(255,253,247,.82);
+        background: color-mix(in srgb, var(--surface-1) 82%, transparent);
         color: var(--forest-800);
         display: inline-flex;
         align-items: center;
@@ -1140,9 +1001,9 @@ export function CrystalStyles() {
       }
 
       .cp-detail-card.open .cp-detail-toggle {
-        background: rgba(255,253,247,.16);
+        background: color-mix(in srgb, var(--surface-1) 16%, transparent);
         color: var(--ivory);
-        border-color: rgba(255,253,247,.20);
+        border-color: color-mix(in srgb, var(--surface-1) 20%, transparent);
       }
 
       .cp-detail-toggle-line {
@@ -1204,8 +1065,8 @@ export function CrystalStyles() {
         border-radius: 999px;
         padding: 9px 12px;
         color: var(--ivory);
-        background: rgba(255,253,247,.14);
-        border: 1px solid rgba(255,253,247,.18);
+        background: color-mix(in srgb, var(--surface-1) 14%, transparent);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 18%, transparent);
         font-size: 12px;
         font-weight: 850;
         white-space: nowrap;
@@ -1228,25 +1089,92 @@ export function CrystalStyles() {
       }
 
       .cp-premium-class-card {
+        position: relative;
+        isolation: isolate;
         min-height: 100%;
         display: flex;
         flex-direction: column;
         overflow: hidden;
+        background: var(--surface-2);
       }
 
       .cp-premium-class-card:before {
         content: "";
         position: absolute;
         inset: 0;
+        z-index: 0;
         background:
-          radial-gradient(circle at 0 0, rgba(142,182,155,.22), transparent 34%),
-          linear-gradient(180deg, rgba(255,253,247,.84), rgba(231,241,232,.34));
+          radial-gradient(circle at 0 0, rgba(255,138,61,.22), transparent 34%),
+          linear-gradient(180deg, color-mix(in srgb, var(--surface-1) 84%, transparent), color-mix(in srgb, var(--accent-subtle) 34%, transparent));
         pointer-events: none;
       }
 
-      .cp-premium-class-card > * {
+      .cp-session-card-background {
+        position: absolute !important;
+        inset: 0;
+        z-index: 0 !important;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .cp-session-card-background img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .cp-session-card-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(8, 24, 20, .34) 0%,
+          rgba(8, 24, 20, .72) 58%,
+          rgba(8, 24, 20, .91) 100%
+        );
+      }
+
+      .cp-premium-class-card > :not(.cp-session-card-background) {
         position: relative;
         z-index: 1;
+      }
+
+      .cp-premium-class-card.has-session-background:before {
+        display: none;
+      }
+
+      .cp-premium-class-card.has-session-background h3 {
+        color: #fff;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, .42);
+      }
+
+      .cp-premium-class-card.has-session-background p,
+      .cp-premium-class-card.has-session-background li {
+        color: color-mix(in srgb, var(--surface-1) 90%, transparent);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, .32);
+      }
+
+      .cp-premium-class-card.has-session-background ul {
+        border-top-color: color-mix(in srgb, var(--surface-1) 24%, transparent);
+      }
+
+      .cp-premium-class-card.has-session-background li:before {
+        color: #fff;
+      }
+
+      .cp-premium-class-card.has-session-background .cp-meta span {
+        color: #fff;
+        background: rgba(0, 0, 0, .30);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 18%, transparent);
+        backdrop-filter: blur(7px);
+      }
+
+      .cp-premium-class-card.has-session-background .cp-class-tag,
+      .cp-premium-class-card.has-session-background .cp-card-price {
+        background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+        backdrop-filter: blur(8px);
       }
 
       .cp-card-topline {
@@ -1258,8 +1186,8 @@ export function CrystalStyles() {
       }
 
       .cp-card-price {
-        color: var(--forest-950);
-        background: rgba(255,253,247,.78);
+        color: var(--text-strong);
+        background: color-mix(in srgb, var(--surface-1) 78%, transparent);
         border: 1px solid var(--line);
         border-radius: 999px;
         padding: 6px 10px;
@@ -1269,7 +1197,7 @@ export function CrystalStyles() {
 
       .cp-class-card h3 {
         margin: 0 0 10px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 24px;
         line-height: 1.12;
         letter-spacing: -.5px;
@@ -1329,7 +1257,7 @@ export function CrystalStyles() {
       }
 
       .cp-search-shell span {
-        color: var(--forest-900);
+        color: var(--text-primary);
         font-size: 12px;
         font-weight: 900;
       }
@@ -1345,8 +1273,8 @@ export function CrystalStyles() {
 
       .cp-steps .cp-section-label {
         color: var(--sage-300);
-        background: rgba(255,253,247,.06);
-        border-color: rgba(255,253,247,.12);
+        background: color-mix(in srgb, var(--surface-1) 6%, transparent);
+        border-color: color-mix(in srgb, var(--surface-1) 12%, transparent);
       }
 
       .cp-step-grid {
@@ -1359,8 +1287,8 @@ export function CrystalStyles() {
         position: relative;
         padding: 24px;
         border-radius: 26px;
-        background: rgba(255,253,247,.055);
-        border: 1px solid rgba(255,253,247,.10);
+        background: color-mix(in srgb, var(--surface-1) 5.5%, transparent);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 10%, transparent);
       }
 
       .cp-step-icon {
@@ -1371,7 +1299,7 @@ export function CrystalStyles() {
         align-items: center;
         justify-content: center;
         background: var(--sage-500);
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 14px;
         font-weight: 950;
         margin-bottom: 22px;
@@ -1393,7 +1321,7 @@ export function CrystalStyles() {
 
       .cp-step p {
         margin: 0;
-        color: rgba(255,253,247,.62);
+        color: color-mix(in srgb, var(--surface-1) 62%, transparent);
         font-size: 13px;
         line-height: 1.7;
       }
@@ -1422,12 +1350,12 @@ export function CrystalStyles() {
       }
 
       .cp-testimonial.featured .cp-avatar {
-        color: var(--forest-950);
+        color: var(--text-strong);
         background: var(--sage-500);
       }
 
       .cp-testimonial.featured p {
-        color: rgba(255,253,247,.88);
+        color: color-mix(in srgb, var(--surface-1) 88%, transparent);
       }
 
       .cp-cta {
@@ -1435,14 +1363,14 @@ export function CrystalStyles() {
         padding: clamp(68px, 8vw, 100px) 18px;
         color: var(--ivory);
         background:
-          radial-gradient(circle at 20% 0%, rgba(142,182,155,.22), transparent 34%),
+          radial-gradient(circle at 20% 0%, rgba(255,138,61,.22), transparent 34%),
           linear-gradient(135deg, var(--forest-950), var(--forest-800));
       }
 
       .cp-cta .cp-section-label {
         color: var(--sage-300);
-        background: rgba(255,253,247,.07);
-        border-color: rgba(255,253,247,.14);
+        background: color-mix(in srgb, var(--surface-1) 7%, transparent);
+        border-color: color-mix(in srgb, var(--surface-1) 14%, transparent);
         margin-bottom: 15px;
       }
 
@@ -1456,7 +1384,7 @@ export function CrystalStyles() {
       .cp-cta p {
         max-width: 620px;
         margin: 0 auto 28px;
-        color: rgba(255,253,247,.68);
+        color: color-mix(in srgb, var(--surface-1) 68%, transparent);
         font-size: 16px;
         line-height: 1.7;
       }
@@ -1465,10 +1393,10 @@ export function CrystalStyles() {
         display: flex;
         justify-content: space-between;
         gap: 18px;
-        color: rgba(255,253,247,.62);
+        color: color-mix(in srgb, var(--surface-1) 62%, transparent);
         background: var(--forest-950);
         padding: 34px clamp(18px,4vw,52px);
-        border-top: 1px solid rgba(255,253,247,.08);
+        border-top: 1px solid color-mix(in srgb, var(--surface-1) 8%, transparent);
         font-size: 13px;
       }
 
@@ -1517,7 +1445,7 @@ export function CrystalStyles() {
 
       .cp-form-card h1 {
         margin: 13px 0 0;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: clamp(30px, 3vw, 40px);
         line-height: 1.08;
         letter-spacing: -1px;
@@ -1525,7 +1453,7 @@ export function CrystalStyles() {
 
       .cp-form-card h2 {
         margin: 0;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 18px;
       }
 
@@ -1557,7 +1485,7 @@ export function CrystalStyles() {
       }
 
       .cp-field span {
-        color: var(--forest-900);
+        color: var(--text-primary);
         font-size: 12px;
         font-weight: 850;
       }
@@ -1573,11 +1501,11 @@ export function CrystalStyles() {
         min-height: 48px;
         border: 1px solid var(--line);
         border-radius: 15px;
-        background: rgba(255,253,247,.92);
-        color: var(--forest-950);
+        background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+        color: var(--text-strong);
         padding: 12px 14px;
         outline: none;
-        box-shadow: 0 1px 0 rgba(35,83,71,.04);
+        box-shadow: 0 1px 0 rgba(255,106,0,.04);
         transition:
           border-color .18s ease,
           box-shadow .18s ease,
@@ -1590,9 +1518,9 @@ export function CrystalStyles() {
       }
 
       .cp-input:focus {
-        background: var(--ivory);
-        border-color: rgba(35,83,71,.48);
-        box-shadow: 0 0 0 4px rgba(142,182,155,.18);
+        background: var(--surface-1);
+        border-color: rgba(255,106,0,.48);
+        box-shadow: 0 0 0 4px rgba(255,138,61,.18);
         transform: translateY(-1px);
       }
 
@@ -1640,7 +1568,7 @@ export function CrystalStyles() {
         display: grid;
         gap: 16px;
         border: 1px solid var(--line);
-        background: rgba(231,241,232,.34);
+        background: color-mix(in srgb, var(--accent-subtle) 34%, transparent);
         border-radius: 22px;
         padding: 18px;
       }
@@ -1681,22 +1609,22 @@ export function CrystalStyles() {
         place-items: center;
         gap: 6px;
         text-align: center;
-        border: 1.5px dashed rgba(35,83,71,.25);
+        border: 1.5px dashed rgba(255,106,0,.25);
         border-radius: 20px;
         padding: 23px 16px;
-        background: rgba(255,253,247,.64);
+        background: color-mix(in srgb, var(--surface-1) 64%, transparent);
         cursor: pointer;
         transition: .22s var(--ease);
       }
 
       .cp-file-drop:hover {
         transform: translateY(-2px);
-        border-color: rgba(35,83,71,.48);
+        border-color: rgba(255,106,0,.48);
         box-shadow: var(--shadow-sm);
       }
 
       .cp-file-drop strong {
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 15px;
       }
 
@@ -1735,8 +1663,8 @@ export function CrystalStyles() {
 
       .cp-inline-message.success {
         color: var(--forest-800);
-        background: rgba(142,182,155,.16);
-        border: 1px solid rgba(142,182,155,.24);
+        background: rgba(255,138,61,.16);
+        border: 1px solid rgba(255,138,61,.24);
       }
 
       .cp-inline-message.error {
@@ -1756,14 +1684,14 @@ export function CrystalStyles() {
         width: 30px;
         height: 30px;
         border-radius: 999px;
-        border: 3px solid rgba(35,83,71,.12);
+        border: 3px solid rgba(255,106,0,.12);
         border-top-color: var(--forest-800);
         animation: cpSpin .78s linear infinite;
       }
 
       .cp-empty-block h3 {
         margin: 0 0 8px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 24px;
       }
 
@@ -1817,7 +1745,7 @@ export function CrystalStyles() {
         height: 42px;
         border-radius: 999px;
         border: 1px solid var(--line);
-        background: rgba(255,253,247,.94);
+        background: color-mix(in srgb, var(--surface-1) 94%, transparent);
         color: var(--forest-800);
         box-shadow: var(--shadow-sm);
         display: inline-flex;
@@ -1855,7 +1783,7 @@ export function CrystalStyles() {
       .cp-detail-main-card h3,
       .cp-detail-side-card h3 {
         margin: 25px 0 12px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 19px;
       }
 
@@ -1877,7 +1805,7 @@ export function CrystalStyles() {
       .cp-enrolled-box,
       .cp-trainer-card {
         border-radius: 17px;
-        background: rgba(231,241,232,.44);
+        background: color-mix(in srgb, var(--accent-subtle) 44%, transparent);
         border: 1px solid var(--line);
         padding: 13px;
       }
@@ -1900,7 +1828,7 @@ export function CrystalStyles() {
       .cp-enrolled-box strong,
       .cp-my-class-registered strong {
         display: block;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 14px;
         line-height: 1.35;
       }
@@ -1914,8 +1842,8 @@ export function CrystalStyles() {
       .cp-detail-topic-list span,
       .cp-form-field-preview span {
         border-radius: 999px;
-        background: rgba(142,182,155,.15);
-        border: 1px solid rgba(142,182,155,.24);
+        background: rgba(255,138,61,.15);
+        border: 1px solid rgba(255,138,61,.24);
         color: var(--forest-800);
         font-size: 12px;
         font-weight: 850;
@@ -1929,12 +1857,12 @@ export function CrystalStyles() {
 
       .cp-module-card {
         box-shadow: none;
-        background: rgba(255,253,247,.58);
+        background: color-mix(in srgb, var(--surface-1) 58%, transparent);
       }
 
       .cp-module-card strong {
         display: block;
-        color: var(--forest-950);
+        color: var(--text-strong);
         margin-bottom: 7px;
       }
 
@@ -2030,7 +1958,7 @@ export function CrystalStyles() {
 
       .cp-trainer-card strong {
         display: block;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 13px;
       }
 
@@ -2061,7 +1989,7 @@ export function CrystalStyles() {
 
       .cp-dynamic-form-head h3 {
         margin: 11px 0 5px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 24px;
       }
 
@@ -2074,8 +2002,8 @@ export function CrystalStyles() {
       .cp-login-hint {
         grid-column: 1 / -1;
         border-radius: 16px;
-        background: rgba(142,182,155,.14);
-        border: 1px solid rgba(142,182,155,.24);
+        background: rgba(255,138,61,.14);
+        border: 1px solid rgba(255,138,61,.24);
         color: var(--forest-800);
         padding: 12px 14px;
         font-size: 13px;
@@ -2085,7 +2013,7 @@ export function CrystalStyles() {
       .cp-login-hint button {
         border: 0;
         background: transparent;
-        color: var(--forest-900);
+        color: var(--text-primary);
         font-weight: 950;
         cursor: pointer;
         padding: 0;
@@ -2109,9 +2037,9 @@ export function CrystalStyles() {
       }
 
       .cp-password-strength.strong {
-        background: rgba(142,182,155,.16);
+        background: rgba(255,138,61,.16);
         color: var(--forest-800) !important;
-        border-color: rgba(142,182,155,.24);
+        border-color: rgba(255,138,61,.24);
       }
 
       .cp-radio-list {
@@ -2126,9 +2054,9 @@ export function CrystalStyles() {
         gap: 9px;
         border: 1px solid var(--line);
         border-radius: 15px;
-        background: rgba(255,253,247,.72);
+        background: color-mix(in srgb, var(--surface-1) 72%, transparent);
         padding: 11px 12px;
-        color: var(--forest-900);
+        color: var(--text-primary);
         font-size: 13px;
         font-weight: 800;
       }
@@ -2170,7 +2098,7 @@ export function CrystalStyles() {
 
       .cp-my-class-card:focus-visible,
       .cp-class-card[role="button"]:focus-visible {
-        outline: 3px solid rgba(142,182,155,.42);
+        outline: 3px solid rgba(255,138,61,.42);
         outline-offset: 4px;
       }
 
@@ -2182,7 +2110,7 @@ export function CrystalStyles() {
         align-items: center;
         justify-content: center;
         padding: 18px;
-        background: rgba(20, 45, 39, .42);
+        background: rgba(17,17,17,.42);
         backdrop-filter: blur(10px) saturate(120%);
       }
 
@@ -2190,8 +2118,8 @@ export function CrystalStyles() {
         position: relative;
         width: min(590px, calc(100vw - 28px));
         border-radius: 32px;
-        background: linear-gradient(145deg, rgba(255,253,247,.98), rgba(231,241,232,.96));
-        border: 1px solid rgba(255,253,247,.44);
+        background: linear-gradient(145deg, color-mix(in srgb, var(--surface-1) 98%, transparent), color-mix(in srgb, var(--accent-subtle) 96%, transparent));
+        border: 1px solid color-mix(in srgb, var(--surface-1) 44%, transparent);
         box-shadow: var(--shadow-lg);
         padding: 28px;
         overflow: hidden;
@@ -2203,8 +2131,8 @@ export function CrystalStyles() {
         inset: 0;
         pointer-events: none;
         background:
-          radial-gradient(circle at 8% 0%, rgba(142,182,155,.26), transparent 34%),
-          radial-gradient(circle at 100% 100%, rgba(35,83,71,.10), transparent 32%);
+          radial-gradient(circle at 8% 0%, rgba(255,138,61,.26), transparent 34%),
+          radial-gradient(circle at 100% 100%, rgba(255,106,0,.10), transparent 32%);
       }
 
       .cp-inquiry-close {
@@ -2216,7 +2144,7 @@ export function CrystalStyles() {
         height: 38px;
         border-radius: 999px;
         border: 1px solid var(--line);
-        background: rgba(255,253,247,.9);
+        background: color-mix(in srgb, var(--surface-1) 90%, transparent);
         color: var(--forest-800);
         font-size: 24px;
         font-weight: 950;
@@ -2244,7 +2172,7 @@ export function CrystalStyles() {
 
       .cp-inquiry-copy h2 {
         margin: 13px 0 8px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 31px;
         line-height: 1.05;
         letter-spacing: -1px;
@@ -2266,7 +2194,7 @@ export function CrystalStyles() {
       .cp-inquiry-form label {
         display: grid;
         gap: 7px;
-        color: var(--forest-900);
+        color: var(--text-primary);
         font-size: 12px;
         font-weight: 900;
       }
@@ -2318,7 +2246,7 @@ export function CrystalStyles() {
         width: 34px;
         height: 34px;
         border-radius: 999px;
-        background: radial-gradient(circle, rgba(142,182,155,.45), rgba(35,83,71,.14) 46%, transparent 72%);
+        background: radial-gradient(circle, rgba(255,138,61,.45), rgba(255,106,0,.14) 46%, transparent 72%);
         opacity: 0;
         transform: translate3d(-80px,-80px,0) translate(-50%, -50%);
         transition: opacity .18s ease;
@@ -2340,7 +2268,7 @@ export function CrystalStyles() {
         width: 14px;
         height: 14px;
         border-radius: 999px;
-        border: 2px solid rgba(35,83,71,.45);
+        border: 2px solid rgba(255,106,0,.45);
         transform: translate(-50%, -50%) scale(.2);
         animation: cpClickRing .54s ease-out forwards;
       }
@@ -2381,8 +2309,8 @@ export function CrystalStyles() {
         margin-bottom: 24px;
         color: var(--ivory);
         background:
-          linear-gradient(128deg, transparent 0 30%, rgba(142,182,155,.34) 36%, rgba(255,253,247,.16) 41%, transparent 52%),
-          repeating-linear-gradient(90deg, rgba(255,253,247,.10) 0 2px, rgba(20,45,39,.18) 2px 3px, transparent 3px 15px),
+          linear-gradient(128deg, transparent 0 30%, rgba(255,138,61,.34) 36%, color-mix(in srgb, var(--surface-1) 16%, transparent) 41%, transparent 52%),
+          repeating-linear-gradient(90deg, color-mix(in srgb, var(--surface-1) 10%, transparent) 0 2px, rgba(17,17,17,.18) 2px 3px, transparent 3px 15px),
           linear-gradient(135deg, var(--forest-950), var(--forest-800));
         box-shadow: var(--shadow-lg);
       }
@@ -2392,8 +2320,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(circle at 12% 0%, rgba(142,182,155,.34), transparent 32%),
-          radial-gradient(circle at 86% 88%, rgba(255,253,247,.16), transparent 30%);
+          radial-gradient(circle at 12% 0%, rgba(255,138,61,.34), transparent 32%),
+          radial-gradient(circle at 86% 88%, color-mix(in srgb, var(--surface-1) 16%, transparent), transparent 30%);
         pointer-events: none;
       }
 
@@ -2404,8 +2332,8 @@ export function CrystalStyles() {
 
       .cp-detail-hero .cp-section-label {
         color: var(--sage-300);
-        background: rgba(255,253,247,.08);
-        border-color: rgba(255,253,247,.16);
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent);
+        border-color: color-mix(in srgb, var(--surface-1) 16%, transparent);
       }
 
       .cp-detail-hero .cp-section-title {
@@ -2417,7 +2345,7 @@ export function CrystalStyles() {
       .cp-detail-hero p {
         max-width: 720px;
         margin: 0;
-        color: rgba(255,253,247,.72);
+        color: color-mix(in srgb, var(--surface-1) 72%, transparent);
         font-size: 16px;
         line-height: 1.8;
       }
@@ -2431,9 +2359,9 @@ export function CrystalStyles() {
 
       .cp-detail-hero-meta span {
         border-radius: 999px;
-        border: 1px solid rgba(255,253,247,.16);
-        background: rgba(255,253,247,.08);
-        color: rgba(255,253,247,.86);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 16%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent);
+        color: color-mix(in srgb, var(--surface-1) 86%, transparent);
         padding: 8px 12px;
         font-size: 12px;
         font-weight: 850;
@@ -2448,8 +2376,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(circle at 0 0, rgba(142,182,155,.18), transparent 32%),
-          linear-gradient(180deg, rgba(255,253,247,.76), rgba(231,241,232,.28));
+          radial-gradient(circle at 0 0, rgba(255,138,61,.18), transparent 32%),
+          linear-gradient(180deg, color-mix(in srgb, var(--surface-1) 76%, transparent), color-mix(in srgb, var(--accent-subtle) 28%, transparent));
         pointer-events: none;
       }
 
@@ -2467,8 +2395,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(128deg, transparent 0 32%, rgba(142,182,155,.18) 38%, transparent 48%),
-          radial-gradient(circle at 100% 0%, rgba(142,182,155,.20), transparent 32%);
+          linear-gradient(128deg, transparent 0 32%, rgba(255,138,61,.18) 38%, transparent 48%),
+          radial-gradient(circle at 100% 0%, rgba(255,138,61,.20), transparent 32%);
         pointer-events: none;
       }
 
@@ -2485,8 +2413,8 @@ export function CrystalStyles() {
         margin-bottom: 24px;
         color: var(--ivory);
         background:
-          linear-gradient(128deg, transparent 0 30%, rgba(142,182,155,.34) 36%, rgba(255,253,247,.16) 41%, transparent 52%),
-          repeating-linear-gradient(90deg, rgba(255,253,247,.10) 0 2px, rgba(20,45,39,.18) 2px 3px, transparent 3px 15px),
+          linear-gradient(128deg, transparent 0 30%, rgba(255,138,61,.34) 36%, color-mix(in srgb, var(--surface-1) 16%, transparent) 41%, transparent 52%),
+          repeating-linear-gradient(90deg, color-mix(in srgb, var(--surface-1) 10%, transparent) 0 2px, rgba(17,17,17,.18) 2px 3px, transparent 3px 15px),
           linear-gradient(135deg, var(--forest-950), var(--forest-800));
         box-shadow: var(--shadow-lg);
       }
@@ -2496,8 +2424,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(circle at 16% 0%, rgba(142,182,155,.34), transparent 32%),
-          radial-gradient(circle at 90% 90%, rgba(255,253,247,.16), transparent 30%);
+          radial-gradient(circle at 16% 0%, rgba(255,138,61,.34), transparent 32%),
+          radial-gradient(circle at 90% 90%, color-mix(in srgb, var(--surface-1) 16%, transparent), transparent 30%);
         pointer-events: none;
       }
 
@@ -2508,15 +2436,15 @@ export function CrystalStyles() {
 
       .cp-career-hero .cp-section-label {
         color: var(--sage-300);
-        background: rgba(255,253,247,.08);
-        border-color: rgba(255,253,247,.16);
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent);
+        border-color: color-mix(in srgb, var(--surface-1) 16%, transparent);
       }
 
       .cp-career-hero h1 {
         margin: 16px 0 12px;
         max-width: 780px;
         color: var(--ivory);
-        font-family: "Fraunces", Georgia, serif;
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: clamp(42px, 5vw, 68px);
         line-height: 1;
         letter-spacing: -2px;
@@ -2525,7 +2453,7 @@ export function CrystalStyles() {
       .cp-career-hero p {
         max-width: 680px;
         margin: 0;
-        color: rgba(255,253,247,.72);
+        color: color-mix(in srgb, var(--surface-1) 72%, transparent);
         font-size: 16px;
         line-height: 1.8;
       }
@@ -2539,9 +2467,9 @@ export function CrystalStyles() {
 
       .cp-career-badges span {
         border-radius: 999px;
-        border: 1px solid rgba(255,253,247,.16);
-        background: rgba(255,253,247,.08);
-        color: rgba(255,253,247,.86);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 16%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent);
+        color: color-mix(in srgb, var(--surface-1) 86%, transparent);
         padding: 8px 12px;
         font-size: 12px;
         font-weight: 850;
@@ -2556,8 +2484,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(circle at 0 0, rgba(142,182,155,.20), transparent 32%),
-          linear-gradient(180deg, rgba(255,253,247,.80), rgba(231,241,232,.34));
+          radial-gradient(circle at 0 0, rgba(255,138,61,.20), transparent 32%),
+          linear-gradient(180deg, color-mix(in srgb, var(--surface-1) 80%, transparent), color-mix(in srgb, var(--accent-subtle) 34%, transparent));
         pointer-events: none;
       }
 
@@ -2599,8 +2527,8 @@ export function CrystalStyles() {
         padding: 30px;
         color: var(--ivory);
         background:
-          linear-gradient(128deg, transparent 0 30%, rgba(142,182,155,.32) 36%, rgba(255,253,247,.14) 41%, transparent 52%),
-          repeating-linear-gradient(90deg, rgba(255,253,247,.10) 0 2px, rgba(20,45,39,.18) 2px 3px, transparent 3px 15px),
+          linear-gradient(128deg, transparent 0 30%, rgba(255,138,61,.32) 36%, color-mix(in srgb, var(--surface-1) 14%, transparent) 41%, transparent 52%),
+          repeating-linear-gradient(90deg, color-mix(in srgb, var(--surface-1) 10%, transparent) 0 2px, rgba(17,17,17,.18) 2px 3px, transparent 3px 15px),
           linear-gradient(135deg, var(--forest-950), var(--forest-800));
         box-shadow: var(--shadow-lg);
         display: flex;
@@ -2613,8 +2541,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(circle at 20% 0%, rgba(142,182,155,.35), transparent 32%),
-          radial-gradient(circle at 90% 90%, rgba(255,253,247,.16), transparent 30%);
+          radial-gradient(circle at 20% 0%, rgba(255,138,61,.35), transparent 32%),
+          radial-gradient(circle at 90% 90%, color-mix(in srgb, var(--surface-1) 16%, transparent), transparent 30%);
         pointer-events: none;
       }
 
@@ -2627,7 +2555,7 @@ export function CrystalStyles() {
         max-width: 360px;
         margin: 14px 0 12px;
         color: var(--ivory);
-        font-family: "Fraunces", Georgia, serif;
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: clamp(34px, 4vw, 50px);
         line-height: 1.02;
         letter-spacing: -1.6px;
@@ -2636,7 +2564,7 @@ export function CrystalStyles() {
       .cp-auth-visual p {
         max-width: 390px;
         margin: 0;
-        color: rgba(255,253,247,.72);
+        color: color-mix(in srgb, var(--surface-1) 72%, transparent);
         line-height: 1.75;
         font-size: 14px;
       }
@@ -2653,25 +2581,25 @@ export function CrystalStyles() {
         gap: 10px;
         width: fit-content;
         border-radius: 999px;
-        border: 1px solid rgba(255,253,247,.14);
-        background: rgba(255,253,247,.08);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 14%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent);
         padding: 9px 12px;
-        color: rgba(255,253,247,.86);
+        color: color-mix(in srgb, var(--surface-1) 86%, transparent);
         font-size: 12px;
         font-weight: 850;
       }
 
       .cp-auth-visual-card {
         border-radius: 24px;
-        border: 1px solid rgba(255,253,247,.16);
-        background: rgba(255,253,247,.10);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 16%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 10%, transparent);
         padding: 18px;
         backdrop-filter: blur(18px);
       }
 
       .cp-auth-visual-card small {
         display: block;
-        color: rgba(255,253,247,.58);
+        color: color-mix(in srgb, var(--surface-1) 58%, transparent);
         font-size: 10px;
         font-weight: 950;
         text-transform: uppercase;
@@ -2700,7 +2628,7 @@ export function CrystalStyles() {
       .cp-portal-card {
         border-radius: 24px;
         border: 1px solid var(--line);
-        background: rgba(255,253,247,.78);
+        background: color-mix(in srgb, var(--surface-1) 78%, transparent);
         box-shadow: var(--shadow-sm);
         padding: 20px;
       }
@@ -2717,8 +2645,8 @@ export function CrystalStyles() {
 
       .cp-portal-card strong {
         display: block;
-        color: var(--forest-950);
-        font-family: "Fraunces", Georgia, serif;
+        color: var(--text-strong);
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: 28px;
         line-height: 1;
       }
@@ -2748,8 +2676,8 @@ export function CrystalStyles() {
         width: fit-content;
         margin-bottom: 12px;
         color: var(--forest-800);
-        background: rgba(142,182,155,.16);
-        border: 1px solid rgba(142,182,155,.26);
+        background: rgba(255,138,61,.16);
+        border: 1px solid rgba(255,138,61,.26);
         border-radius: 999px;
         padding: 7px 11px;
         font-size: 11px;
@@ -2798,8 +2726,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(128deg, transparent 0 34%, rgba(142,182,155,.20) 40%, transparent 52%),
-          radial-gradient(circle at 0 0, rgba(142,182,155,.20), transparent 32%);
+          linear-gradient(128deg, transparent 0 34%, rgba(255,138,61,.20) 40%, transparent 52%),
+          radial-gradient(circle at 0 0, rgba(255,138,61,.20), transparent 32%);
         pointer-events: none;
       }
 
@@ -2815,8 +2743,8 @@ export function CrystalStyles() {
         border-radius: 18px;
         display: grid;
         place-items: center;
-        background: rgba(35,83,71,.08);
-        border: 1px solid rgba(35,83,71,.12);
+        background: rgba(255,106,0,.08);
+        border: 1px solid rgba(255,106,0,.12);
       }
 
       .cp-loader-block p {
@@ -2835,8 +2763,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(circle at 50% 0, rgba(142,182,155,.20), transparent 34%),
-          linear-gradient(180deg, rgba(255,253,247,.78), rgba(231,241,232,.28));
+          radial-gradient(circle at 50% 0, rgba(255,138,61,.20), transparent 34%),
+          linear-gradient(180deg, color-mix(in srgb, var(--surface-1) 78%, transparent), color-mix(in srgb, var(--accent-subtle) 28%, transparent));
         pointer-events: none;
       }
 
@@ -2851,7 +2779,7 @@ export function CrystalStyles() {
         margin: 0 auto 16px;
         border-radius: 20px;
         background:
-          linear-gradient(128deg, transparent 0 32%, rgba(142,182,155,.34) 40%, transparent 54%),
+          linear-gradient(128deg, transparent 0 32%, rgba(255,138,61,.34) 40%, transparent 54%),
           var(--forest-800);
         box-shadow: var(--shadow-sm);
       }
@@ -2878,8 +2806,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(circle at 0 0, rgba(142,182,155,.22), transparent 32%),
-          linear-gradient(180deg, rgba(255,253,247,.86), rgba(231,241,232,.32));
+          radial-gradient(circle at 0 0, rgba(255,138,61,.22), transparent 32%),
+          linear-gradient(180deg, color-mix(in srgb, var(--surface-1) 86%, transparent), color-mix(in srgb, var(--accent-subtle) 32%, transparent));
         pointer-events: none;
       }
 
@@ -2896,8 +2824,8 @@ export function CrystalStyles() {
 
       .cp-enrollment-intro h3 {
         margin: 0;
-        color: var(--forest-950);
-        font-family: "Fraunces", Georgia, serif;
+        color: var(--text-strong);
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: clamp(28px, 3vw, 38px);
         line-height: 1.06;
         letter-spacing: -1px;
@@ -2913,8 +2841,8 @@ export function CrystalStyles() {
 
       .cp-field-shell {
         position: relative;
-        border: 1px solid rgba(35,83,71,.10);
-        background: rgba(255,253,247,.54);
+        border: 1px solid rgba(255,106,0,.10);
+        background: color-mix(in srgb, var(--surface-1) 54%, transparent);
         border-radius: 20px;
         padding: 14px;
         transition:
@@ -2925,14 +2853,14 @@ export function CrystalStyles() {
       }
 
       .cp-field-shell:focus-within {
-        border-color: rgba(35,83,71,.32);
-        background: rgba(255,253,247,.82);
-        box-shadow: 0 12px 28px rgba(20,45,39,.07);
+        border-color: rgba(255,106,0,.32);
+        background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+        box-shadow: 0 12px 28px rgba(17,17,17,.07);
         transform: translateY(-1px);
       }
 
       .cp-field-shell .cp-input {
-        background: rgba(255,253,247,.92);
+        background: color-mix(in srgb, var(--surface-1) 92%, transparent);
       }
 
       .cp-required-star {
@@ -2959,7 +2887,7 @@ export function CrystalStyles() {
       .cp-form-divider {
         grid-column: 1 / -1;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(35,83,71,.14), transparent);
+        background: linear-gradient(90deg, transparent, rgba(255,106,0,.14), transparent);
         margin: 2px 0;
       }
 
@@ -3006,13 +2934,13 @@ export function CrystalStyles() {
           linear-gradient(
             128deg,
             transparent 0 30%,
-            rgba(142,182,155,.20) 36%,
-            rgba(255,253,247,.16) 41%,
+            rgba(255,138,61,.20) 36%,
+            color-mix(in srgb, var(--surface-1) 16%, transparent) 41%,
             transparent 52%
           ),
-          radial-gradient(circle at 12% 0%, rgba(142,182,155,.22), transparent 32%),
-          rgba(255,253,247,.38);
-        border: 1px solid rgba(35,83,71,.10);
+          radial-gradient(circle at 12% 0%, rgba(255,138,61,.22), transparent 32%),
+          color-mix(in srgb, var(--surface-1) 38%, transparent);
+        border: 1px solid rgba(255,106,0,.10);
         box-shadow: var(--shadow-lg);
         pointer-events: none;
         z-index: -1;
@@ -3029,14 +2957,14 @@ export function CrystalStyles() {
           linear-gradient(
             128deg,
             transparent 0 30%,
-            rgba(142,182,155,.34) 36%,
-            rgba(255,253,247,.16) 41%,
+            rgba(255,138,61,.34) 36%,
+            color-mix(in srgb, var(--surface-1) 16%, transparent) 41%,
             transparent 52%
           ),
           repeating-linear-gradient(
             90deg,
-            rgba(255,253,247,.10) 0 2px,
-            rgba(20,45,39,.18) 2px 3px,
+            color-mix(in srgb, var(--surface-1) 10%, transparent) 0 2px,
+            rgba(17,17,17,.18) 2px 3px,
             transparent 3px 15px
           ),
           linear-gradient(135deg, var(--forest-950), var(--forest-800));
@@ -3056,8 +2984,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(circle at 14% 0%, rgba(142,182,155,.36), transparent 32%),
-          radial-gradient(circle at 86% 86%, rgba(255,253,247,.18), transparent 30%);
+          radial-gradient(circle at 14% 0%, rgba(255,138,61,.36), transparent 32%),
+          radial-gradient(circle at 86% 86%, color-mix(in srgb, var(--surface-1) 18%, transparent), transparent 30%);
         pointer-events: none;
       }
 
@@ -3070,7 +2998,7 @@ export function CrystalStyles() {
         margin: 18px 0 14px;
         max-width: 500px;
         color: var(--ivory);
-        font-family: "Fraunces", Georgia, serif;
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: clamp(44px, 5vw, 76px);
         line-height: .96;
         letter-spacing: -2.6px;
@@ -3079,15 +3007,15 @@ export function CrystalStyles() {
       .cp-auth-visual p {
         max-width: 480px;
         margin: 0;
-        color: rgba(255,253,247,.72);
+        color: color-mix(in srgb, var(--surface-1) 72%, transparent);
         font-size: 15px;
         line-height: 1.85;
       }
 
       .cp-auth-visual .cp-section-label {
         color: var(--sage-300);
-        background: rgba(255,253,247,.08);
-        border-color: rgba(255,253,247,.16);
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent);
+        border-color: color-mix(in srgb, var(--surface-1) 16%, transparent);
       }
 
       .cp-auth-visual-list {
@@ -3102,9 +3030,9 @@ export function CrystalStyles() {
         gap: 10px;
         width: fit-content;
         border-radius: 999px;
-        border: 1px solid rgba(255,253,247,.14);
-        background: rgba(255,253,247,.08);
-        color: rgba(255,253,247,.86);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 14%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent);
+        color: color-mix(in srgb, var(--surface-1) 86%, transparent);
         padding: 9px 13px;
         font-size: 12px;
         font-weight: 850;
@@ -3114,8 +3042,8 @@ export function CrystalStyles() {
       .cp-auth-visual-card {
         width: min(100%, 430px);
         border-radius: 28px;
-        border: 1px solid rgba(255,253,247,.18);
-        background: rgba(255,253,247,.10);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 18%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 10%, transparent);
         backdrop-filter: blur(20px);
         padding: 20px;
         box-shadow: 0 22px 60px rgba(0,0,0,.14);
@@ -3123,7 +3051,7 @@ export function CrystalStyles() {
 
       .cp-auth-visual-card small {
         display: block;
-        color: rgba(255,253,247,.56);
+        color: color-mix(in srgb, var(--surface-1) 56%, transparent);
         font-size: 10px;
         font-weight: 950;
         text-transform: uppercase;
@@ -3146,8 +3074,8 @@ export function CrystalStyles() {
         display: grid;
         place-items: center;
         padding: clamp(22px, 3vw, 42px);
-        background: rgba(255,253,247,.36);
-        border: 1px solid rgba(255,253,247,.54);
+        background: color-mix(in srgb, var(--surface-1) 36%, transparent);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 54%, transparent);
         backdrop-filter: blur(24px) saturate(125%);
         overflow: hidden;
       }
@@ -3161,8 +3089,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(circle at 0 0, rgba(142,182,155,.24), transparent 32%),
-          linear-gradient(180deg, rgba(255,253,247,.78), rgba(231,241,232,.34));
+          radial-gradient(circle at 0 0, rgba(255,138,61,.24), transparent 32%),
+          linear-gradient(180deg, color-mix(in srgb, var(--surface-1) 78%, transparent), color-mix(in srgb, var(--accent-subtle) 34%, transparent));
         pointer-events: none;
       }
 
@@ -3171,8 +3099,8 @@ export function CrystalStyles() {
         z-index: 1;
         width: min(100%, 560px);
         border-radius: 34px;
-        border: 1px solid rgba(35,83,71,.13);
-        background: rgba(255,253,247,.74);
+        border: 1px solid rgba(255,106,0,.13);
+        background: color-mix(in srgb, var(--surface-1) 74%, transparent);
         box-shadow: var(--shadow-lg);
         backdrop-filter: blur(24px);
         padding: clamp(24px, 3vw, 36px);
@@ -3184,8 +3112,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(128deg, transparent 0 34%, rgba(142,182,155,.18) 40%, transparent 52%),
-          radial-gradient(circle at 100% 0, rgba(142,182,155,.18), transparent 30%);
+          linear-gradient(128deg, transparent 0 34%, rgba(255,138,61,.18) 40%, transparent 52%),
+          radial-gradient(circle at 100% 0, rgba(255,138,61,.18), transparent 30%);
         pointer-events: none;
       }
 
@@ -3201,8 +3129,8 @@ export function CrystalStyles() {
         margin-bottom: 22px;
         padding: 6px;
         border-radius: 999px;
-        background: rgba(35,83,71,.07);
-        border: 1px solid rgba(35,83,71,.10);
+        background: rgba(255,106,0,.07);
+        border: 1px solid rgba(255,106,0,.10);
       }
 
       .cp-auth-tab {
@@ -3227,7 +3155,7 @@ export function CrystalStyles() {
         inset: 0;
         border-radius: inherit;
         background: var(--forest-800);
-        box-shadow: 0 14px 30px rgba(35,83,71,.20);
+        box-shadow: 0 14px 30px rgba(255,106,0,.20);
         z-index: -1;
       }
 
@@ -3237,8 +3165,8 @@ export function CrystalStyles() {
 
       .cp-auth-form-title h1 {
         margin: 13px 0 8px;
-        color: var(--forest-950);
-        font-family: "Fraunces", Georgia, serif;
+        color: var(--text-strong);
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: clamp(34px, 4vw, 50px);
         line-height: 1;
         letter-spacing: -1.7px;
@@ -3262,7 +3190,7 @@ export function CrystalStyles() {
       }
 
       .cp-auth-form-scroll::-webkit-scrollbar-thumb {
-        background: rgba(35,83,71,.18);
+        background: rgba(255,106,0,.18);
         border-radius: 999px;
       }
 
@@ -3351,9 +3279,9 @@ export function CrystalStyles() {
         min-height: calc(100vh - 78px) !important;
         display: block !important;
         background:
-          radial-gradient(circle at 12% 0%, rgba(142,182,155,.24), transparent 34%),
-          radial-gradient(circle at 92% 8%, rgba(35,83,71,.12), transparent 32%),
-          linear-gradient(135deg, rgba(247,250,245,.94), rgba(255,253,247,.86));
+          radial-gradient(circle at 12% 0%, rgba(255,138,61,.24), transparent 34%),
+          radial-gradient(circle at 92% 8%, rgba(255,106,0,.12), transparent 32%),
+          linear-gradient(135deg, color-mix(in srgb, var(--page-bg) 94%, transparent), color-mix(in srgb, var(--surface-1) 86%, transparent));
       }
 
       .cp-auth-shell-full {
@@ -3376,17 +3304,17 @@ export function CrystalStyles() {
           linear-gradient(
             128deg,
             transparent 0 30%,
-            rgba(142,182,155,.22) 36%,
-            rgba(255,253,247,.18) 41%,
+            rgba(255,138,61,.22) 36%,
+            color-mix(in srgb, var(--surface-1) 18%, transparent) 41%,
             transparent 52%
           ),
           repeating-linear-gradient(
             90deg,
-            rgba(255,253,247,.08) 0 2px,
-            rgba(20,45,39,.08) 2px 3px,
+            color-mix(in srgb, var(--surface-1) 8%, transparent) 0 2px,
+            rgba(17,17,17,.08) 2px 3px,
             transparent 3px 16px
           ),
-          linear-gradient(135deg, #f7faf5, #fffdf7);
+          linear-gradient(135deg, var(--page-bg), var(--surface-1));
       }
 
       .cp-auth-stage::before {
@@ -3395,9 +3323,9 @@ export function CrystalStyles() {
         inset: 0;
         z-index: -2;
         background:
-          radial-gradient(circle at 20% 10%, rgba(142,182,155,.28), transparent 34%),
-          radial-gradient(circle at 88% 80%, rgba(35,83,71,.14), transparent 30%),
-          linear-gradient(180deg, rgba(255,253,247,.58), rgba(231,241,232,.36));
+          radial-gradient(circle at 20% 10%, rgba(255,138,61,.28), transparent 34%),
+          radial-gradient(circle at 88% 80%, rgba(255,106,0,.14), transparent 30%),
+          linear-gradient(180deg, color-mix(in srgb, var(--surface-1) 58%, transparent), color-mix(in srgb, var(--accent-subtle) 36%, transparent));
         pointer-events: none;
       }
 
@@ -3413,14 +3341,14 @@ export function CrystalStyles() {
           linear-gradient(
             128deg,
             transparent 0 30%,
-            rgba(142,182,155,.36) 36%,
-            rgba(255,253,247,.18) 41%,
+            rgba(255,138,61,.36) 36%,
+            color-mix(in srgb, var(--surface-1) 18%, transparent) 41%,
             transparent 52%
           ),
           repeating-linear-gradient(
             90deg,
-            rgba(255,253,247,.10) 0 2px,
-            rgba(20,45,39,.20) 2px 3px,
+            color-mix(in srgb, var(--surface-1) 10%, transparent) 0 2px,
+            rgba(17,17,17,.20) 2px 3px,
             transparent 3px 15px
           ),
           linear-gradient(135deg, var(--forest-950), var(--forest-800)) !important;
@@ -3439,9 +3367,9 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(circle at 15% 0%, rgba(142,182,155,.42), transparent 34%),
-          radial-gradient(circle at 85% 84%, rgba(255,253,247,.20), transparent 34%),
-          linear-gradient(180deg, rgba(255,255,255,.04), transparent);
+          radial-gradient(circle at 15% 0%, rgba(255,138,61,.42), transparent 34%),
+          radial-gradient(circle at 85% 84%, color-mix(in srgb, var(--surface-1) 20%, transparent), transparent 34%),
+          linear-gradient(180deg, color-mix(in srgb, var(--surface-1) 4%, transparent), transparent);
         pointer-events: none;
       }
 
@@ -3449,7 +3377,7 @@ export function CrystalStyles() {
         content: "";
         position: absolute;
         inset: 20px;
-        border: 1px solid rgba(255,253,247,.12);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 12%, transparent);
         pointer-events: none;
       }
 
@@ -3462,7 +3390,7 @@ export function CrystalStyles() {
         margin: 20px 0 16px !important;
         max-width: 560px !important;
         color: var(--ivory) !important;
-        font-family: "Fraunces", Georgia, serif !important;
+        font-family: "Poppins", Inter, system-ui, sans-serif !important;
         font-size: clamp(50px, 5.6vw, 88px) !important;
         line-height: .94 !important;
         letter-spacing: -3px !important;
@@ -3471,15 +3399,15 @@ export function CrystalStyles() {
       .cp-auth-visual p {
         max-width: 500px !important;
         margin: 0 !important;
-        color: rgba(255,253,247,.72) !important;
+        color: color-mix(in srgb, var(--surface-1) 72%, transparent) !important;
         font-size: 16px !important;
         line-height: 1.85 !important;
       }
 
       .cp-auth-visual .cp-section-label {
         color: var(--sage-300) !important;
-        background: rgba(255,253,247,.08) !important;
-        border-color: rgba(255,253,247,.16) !important;
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent) !important;
+        border-color: color-mix(in srgb, var(--surface-1) 16%, transparent) !important;
       }
 
       .cp-auth-visual-list {
@@ -3493,9 +3421,9 @@ export function CrystalStyles() {
         align-items: center !important;
         width: fit-content !important;
         border-radius: 999px !important;
-        border: 1px solid rgba(255,253,247,.14) !important;
-        background: rgba(255,253,247,.08) !important;
-        color: rgba(255,253,247,.88) !important;
+        border: 1px solid color-mix(in srgb, var(--surface-1) 14%, transparent) !important;
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent) !important;
+        color: color-mix(in srgb, var(--surface-1) 88%, transparent) !important;
         padding: 10px 14px !important;
         font-size: 12px !important;
         font-weight: 850 !important;
@@ -3505,8 +3433,8 @@ export function CrystalStyles() {
       .cp-auth-visual-card {
         width: min(100%, 460px) !important;
         border-radius: 30px !important;
-        border: 1px solid rgba(255,253,247,.18) !important;
-        background: rgba(255,253,247,.10) !important;
+        border: 1px solid color-mix(in srgb, var(--surface-1) 18%, transparent) !important;
+        background: color-mix(in srgb, var(--surface-1) 10%, transparent) !important;
         backdrop-filter: blur(24px) saturate(130%) !important;
         padding: 22px !important;
         box-shadow: 0 28px 80px rgba(0,0,0,.16) !important;
@@ -3514,7 +3442,7 @@ export function CrystalStyles() {
 
       .cp-auth-visual-card small {
         display: block !important;
-        color: rgba(255,253,247,.58) !important;
+        color: color-mix(in srgb, var(--surface-1) 58%, transparent) !important;
         font-size: 10px !important;
         font-weight: 950 !important;
         text-transform: uppercase !important;
@@ -3539,9 +3467,9 @@ export function CrystalStyles() {
         padding: clamp(24px, 4vw, 64px) !important;
         overflow: hidden !important;
         background:
-          radial-gradient(circle at 20% 0%, rgba(142,182,155,.26), transparent 34%),
-          radial-gradient(circle at 90% 90%, rgba(35,83,71,.10), transparent 32%),
-          rgba(255,253,247,.26) !important;
+          radial-gradient(circle at 20% 0%, rgba(255,138,61,.26), transparent 34%),
+          radial-gradient(circle at 90% 90%, rgba(255,106,0,.10), transparent 32%),
+          color-mix(in srgb, var(--surface-1) 26%, transparent) !important;
         border: 0 !important;
         backdrop-filter: blur(26px) saturate(130%) !important;
       }
@@ -3558,14 +3486,14 @@ export function CrystalStyles() {
           linear-gradient(
             128deg,
             transparent 0 30%,
-            rgba(142,182,155,.22) 36%,
-            rgba(255,253,247,.22) 41%,
+            rgba(255,138,61,.22) 36%,
+            color-mix(in srgb, var(--surface-1) 22%, transparent) 41%,
             transparent 52%
           ),
           repeating-linear-gradient(
             90deg,
-            rgba(255,253,247,.18) 0 2px,
-            rgba(35,83,71,.06) 2px 3px,
+            color-mix(in srgb, var(--surface-1) 18%, transparent) 0 2px,
+            rgba(255,106,0,.06) 2px 3px,
             transparent 3px 15px
           );
         opacity: .78;
@@ -3580,7 +3508,7 @@ export function CrystalStyles() {
         border-radius: 999px;
         right: -160px;
         bottom: -170px;
-        background: radial-gradient(circle, rgba(142,182,155,.38), transparent 66%);
+        background: radial-gradient(circle, rgba(255,138,61,.38), transparent 66%);
         pointer-events: none;
         filter: blur(2px);
       }
@@ -3592,17 +3520,17 @@ export function CrystalStyles() {
         max-height: calc(100vh - 150px) !important;
         overflow: auto !important;
         border-radius: 38px !important;
-        border: 1px solid rgba(255,255,255,.52) !important;
+        border: 1px solid color-mix(in srgb, var(--surface-1) 52%, transparent) !important;
         background:
           linear-gradient(
             145deg,
-            rgba(255,253,247,.56),
-            rgba(231,241,232,.30)
+            color-mix(in srgb, var(--surface-1) 56%, transparent),
+            color-mix(in srgb, var(--accent-subtle) 30%, transparent)
           ) !important;
         box-shadow:
-          0 34px 110px rgba(20,45,39,.20),
-          inset 0 1px 0 rgba(255,255,255,.76),
-          inset 0 -1px 0 rgba(35,83,71,.06) !important;
+          0 34px 110px rgba(17,17,17,.20),
+          inset 0 1px 0 color-mix(in srgb, var(--surface-1) 76%, transparent),
+          inset 0 -1px 0 rgba(255,106,0,.06) !important;
         backdrop-filter: blur(34px) saturate(150%) !important;
         -webkit-backdrop-filter: blur(34px) saturate(150%) !important;
         padding: clamp(26px, 3.4vw, 44px) !important;
@@ -3613,7 +3541,7 @@ export function CrystalStyles() {
       }
 
       .cp-auth-glass-card::-webkit-scrollbar-thumb {
-        background: rgba(35,83,71,.18);
+        background: rgba(255,106,0,.18);
         border-radius: 999px;
       }
 
@@ -3622,9 +3550,9 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(128deg, transparent 0 34%, rgba(255,255,255,.30) 40%, transparent 52%),
-          radial-gradient(circle at 0 0, rgba(142,182,155,.26), transparent 32%),
-          radial-gradient(circle at 100% 100%, rgba(35,83,71,.08), transparent 34%);
+          linear-gradient(128deg, transparent 0 34%, color-mix(in srgb, var(--surface-1) 30%, transparent) 40%, transparent 52%),
+          radial-gradient(circle at 0 0, rgba(255,138,61,.26), transparent 32%),
+          radial-gradient(circle at 100% 100%, rgba(255,106,0,.08), transparent 34%);
         pointer-events: none;
       }
 
@@ -3633,7 +3561,7 @@ export function CrystalStyles() {
         position: absolute;
         inset: 1px;
         border-radius: inherit;
-        border: 1px solid rgba(255,255,255,.35);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 35%, transparent);
         pointer-events: none;
       }
 
@@ -3652,8 +3580,8 @@ export function CrystalStyles() {
 
       .cp-auth-form-title h1 {
         margin: 14px 0 9px !important;
-        color: var(--forest-950) !important;
-        font-family: "Fraunces", Georgia, serif !important;
+        color: var(--text-strong) !important;
+        font-family: "Poppins", Inter, system-ui, sans-serif !important;
         font-size: clamp(38px, 4vw, 56px) !important;
         line-height: .98 !important;
         letter-spacing: -1.8px !important;
@@ -3669,29 +3597,29 @@ export function CrystalStyles() {
       .cp-auth-glass-card .cp-field {
         padding: 13px !important;
         border-radius: 20px !important;
-        border: 1px solid rgba(255,255,255,.40) !important;
-        background: rgba(255,253,247,.32) !important;
+        border: 1px solid color-mix(in srgb, var(--surface-1) 40%, transparent) !important;
+        background: color-mix(in srgb, var(--surface-1) 32%, transparent) !important;
         backdrop-filter: blur(18px) !important;
       }
 
       .cp-auth-glass-card .cp-field span {
-        color: var(--forest-900) !important;
+        color: var(--text-primary) !important;
       }
 
       .cp-auth-glass-card .cp-input {
-        background: rgba(255,253,247,.50) !important;
-        border-color: rgba(35,83,71,.12) !important;
+        background: color-mix(in srgb, var(--surface-1) 50%, transparent) !important;
+        border-color: rgba(255,106,0,.12) !important;
         box-shadow:
-          inset 0 1px 0 rgba(255,255,255,.56),
-          0 8px 20px rgba(20,45,39,.04) !important;
+          inset 0 1px 0 color-mix(in srgb, var(--surface-1) 56%, transparent),
+          0 8px 20px rgba(17,17,17,.04) !important;
       }
 
       .cp-auth-glass-card .cp-input:focus {
-        background: rgba(255,253,247,.78) !important;
-        border-color: rgba(35,83,71,.42) !important;
+        background: color-mix(in srgb, var(--surface-1) 78%, transparent) !important;
+        border-color: rgba(255,106,0,.42) !important;
         box-shadow:
-          0 0 0 4px rgba(142,182,155,.18),
-          0 16px 36px rgba(20,45,39,.08) !important;
+          0 0 0 4px rgba(255,138,61,.18),
+          0 16px 36px rgba(17,17,17,.08) !important;
       }
 
       .cp-auth-form-scroll {
@@ -3973,7 +3901,7 @@ export function CrystalStyles() {
         padding: 0 !important;
         display: block !important;
         overflow: hidden !important;
-        background: #10261f !important;
+        background: var(--brand-black) !important;
       }
 
       .cp-auth-shell-full {
@@ -3994,7 +3922,7 @@ export function CrystalStyles() {
         background:
           linear-gradient(90deg, rgba(4, 14, 11, .50), rgba(13, 37, 31, .32)),
           var(--auth-bg-image),
-          linear-gradient(135deg, #142d27, #235347);
+          linear-gradient(135deg, var(--brand-black), var(--brand-orange));
         background-size: auto, cover, auto;
         background-position: center, center, center;
         background-repeat: no-repeat;
@@ -4006,7 +3934,7 @@ export function CrystalStyles() {
         inset: 0;
         z-index: 0;
         background:
-          radial-gradient(circle at 18% 10%, rgba(142,182,155,.14), transparent 32%),
+          radial-gradient(circle at 18% 10%, rgba(255,138,61,.14), transparent 32%),
           radial-gradient(circle at 86% 84%, rgba(0,0,0,.32), transparent 38%),
           linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,.08));
         pointer-events: none;
@@ -4020,7 +3948,7 @@ export function CrystalStyles() {
         background:
           repeating-linear-gradient(
             90deg,
-            rgba(255,255,255,.018) 0 1px,
+            color-mix(in srgb, var(--surface-1) 1.8%, transparent) 0 1px,
             transparent 1px 15px
           );
         pointer-events: none;
@@ -4036,7 +3964,7 @@ export function CrystalStyles() {
         flex-direction: column;
         justify-content: flex-end;
         padding: clamp(28px, 5vw, 72px);
-        color: #fffdf7;
+        color: var(--surface-1);
         pointer-events: none;
       }
 
@@ -4055,9 +3983,9 @@ export function CrystalStyles() {
         width: fit-content;
         border-radius: 999px;
         padding: 8px 14px;
-        border: 1px solid rgba(255,255,255,.18);
-        background: rgba(255,255,255,.08);
-        color: rgba(255,253,247,.82);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 18%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent);
+        color: color-mix(in srgb, var(--surface-1) 82%, transparent);
         font-size: 11px;
         font-weight: 950;
         text-transform: uppercase;
@@ -4067,8 +3995,8 @@ export function CrystalStyles() {
       .cp-auth-image-side h2 {
         max-width: 520px;
         margin: 18px 0 12px;
-        color: #fffdf7;
-        font-family: "Fraunces", Georgia, serif;
+        color: var(--surface-1);
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: clamp(42px, 5vw, 74px);
         line-height: .96;
         letter-spacing: -2.5px;
@@ -4077,7 +4005,7 @@ export function CrystalStyles() {
       .cp-auth-image-side p {
         max-width: 470px;
         margin: 0;
-        color: rgba(255,253,247,.70);
+        color: color-mix(in srgb, var(--surface-1) 70%, transparent);
         font-size: 15px;
         line-height: 1.8;
       }
@@ -4096,14 +4024,14 @@ export function CrystalStyles() {
           linear-gradient(
             145deg,
             rgba(14, 36, 30, .50),
-            rgba(35, 83, 71, .24)
+            rgba(255,106,0,.24)
           );
-        border-left: 1px solid rgba(255,255,255,.10);
-        border-right: 1px solid rgba(255,255,255,.10);
+        border-left: 1px solid color-mix(in srgb, var(--surface-1) 10%, transparent);
+        border-right: 1px solid color-mix(in srgb, var(--surface-1) 10%, transparent);
         box-shadow:
           0 0 70px rgba(0,0,0,.20),
-          inset 1px 0 0 rgba(255,255,255,.08),
-          inset -1px 0 0 rgba(255,255,255,.06);
+          inset 1px 0 0 color-mix(in srgb, var(--surface-1) 8%, transparent),
+          inset -1px 0 0 color-mix(in srgb, var(--surface-1) 6%, transparent);
         transition: transform .54s cubic-bezier(.16, 1, .3, 1);
         will-change: transform;
         backface-visibility: hidden;
@@ -4119,11 +4047,11 @@ export function CrystalStyles() {
           linear-gradient(
             128deg,
             transparent 0 30%,
-            rgba(255,255,255,.10) 36%,
-            rgba(142,182,155,.08) 42%,
+            color-mix(in srgb, var(--surface-1) 10%, transparent) 36%,
+            rgba(255,138,61,.08) 42%,
             transparent 54%
           ),
-          radial-gradient(circle at 12% 0%, rgba(142,182,155,.16), transparent 34%),
+          radial-gradient(circle at 12% 0%, rgba(255,138,61,.16), transparent 34%),
           radial-gradient(circle at 88% 100%, rgba(0,0,0,.24), transparent 36%);
         pointer-events: none;
       }
@@ -4134,7 +4062,7 @@ export function CrystalStyles() {
         width: min(430px, 100%);
         max-height: calc(100vh - 110px);
         overflow: auto;
-        color: #fffdf7;
+        color: var(--surface-1);
         padding: clamp(20px, 2.8vw, 30px);
         border: 0;
         background: transparent;
@@ -4154,7 +4082,7 @@ export function CrystalStyles() {
       }
 
       .cp-auth-form-box::-webkit-scrollbar-thumb {
-        background: rgba(255,255,255,.20);
+        background: color-mix(in srgb, var(--surface-1) 20%, transparent);
         border-radius: 999px;
       }
 
@@ -4172,9 +4100,9 @@ export function CrystalStyles() {
         display: inline-flex;
         width: fit-content;
         border-radius: 999px;
-        border: 1px solid rgba(255,255,255,.14);
-        background: rgba(255,255,255,.08);
-        color: rgba(255,253,247,.72);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 14%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent);
+        color: color-mix(in srgb, var(--surface-1) 72%, transparent);
         padding: 7px 13px;
         font-size: 10px;
         font-weight: 950;
@@ -4185,8 +4113,8 @@ export function CrystalStyles() {
 
       .cp-auth-title h1 {
         margin: 0 0 10px;
-        color: #fffdf7;
-        font-family: "Plus Jakarta Sans", Inter, sans-serif;
+        color: var(--surface-1);
+        font-family: "Poppins", Inter, system-ui, sans-serif;
         font-size: clamp(34px, 4vw, 48px);
         line-height: 1.05;
         letter-spacing: -1.7px;
@@ -4195,7 +4123,7 @@ export function CrystalStyles() {
 
       .cp-auth-title p {
         margin: 0;
-        color: rgba(255,253,247,.60);
+        color: color-mix(in srgb, var(--surface-1) 60%, transparent);
         font-size: 13px;
         line-height: 1.7;
       }
@@ -4222,7 +4150,7 @@ export function CrystalStyles() {
 
       .cp-auth-clean-field label,
       .cp-auth-clean-field span {
-        color: rgba(255,253,247,.86);
+        color: color-mix(in srgb, var(--surface-1) 86%, transparent);
         font-size: 13px;
         font-weight: 850;
       }
@@ -4230,10 +4158,10 @@ export function CrystalStyles() {
       .cp-auth-line-input {
         width: 100%;
         border: 0;
-        border-bottom: 1px solid rgba(255,255,255,.22);
+        border-bottom: 1px solid color-mix(in srgb, var(--surface-1) 22%, transparent);
         border-radius: 0;
         background: transparent;
-        color: #fffdf7;
+        color: var(--surface-1);
         min-height: 44px;
         padding: 8px 0 11px;
         outline: none;
@@ -4244,16 +4172,16 @@ export function CrystalStyles() {
       }
 
       .cp-auth-line-input::placeholder {
-        color: rgba(255,253,247,.40);
+        color: color-mix(in srgb, var(--surface-1) 40%, transparent);
       }
 
       .cp-auth-line-input:focus {
-        border-bottom-color: rgba(142,182,155,.96);
-        box-shadow: 0 10px 22px rgba(142,182,155,.06);
+        border-bottom-color: rgba(255,138,61,.96);
+        box-shadow: 0 10px 22px rgba(255,138,61,.06);
       }
 
       .cp-auth-line-input option {
-        color: #142d27;
+        color: var(--text-strong);
       }
 
       .cp-auth-row {
@@ -4262,7 +4190,7 @@ export function CrystalStyles() {
         align-items: center;
         gap: 16px;
         flex-wrap: wrap;
-        color: rgba(255,253,247,.60);
+        color: color-mix(in srgb, var(--surface-1) 60%, transparent);
         font-size: 12px;
       }
 
@@ -4274,13 +4202,13 @@ export function CrystalStyles() {
       }
 
       .cp-auth-check input {
-        accent-color: #8eb69b;
+        accent-color: var(--brand-orange-soft);
       }
 
       .cp-auth-link {
         border: 0;
         background: transparent;
-        color: rgba(255,253,247,.88);
+        color: color-mix(in srgb, var(--surface-1) 88%, transparent);
         cursor: pointer;
         padding: 0;
         font-size: 12px;
@@ -4296,8 +4224,8 @@ export function CrystalStyles() {
         min-height: 54px;
         border: 0;
         border-radius: 6px;
-        background: #050908;
-        color: #fffdf7;
+        background: var(--brand-black);
+        color: var(--surface-1);
         cursor: pointer;
         font-size: 14px;
         font-weight: 900;
@@ -4310,7 +4238,7 @@ export function CrystalStyles() {
 
       .cp-auth-submit:hover {
         transform: translateY(-2px);
-        background: #0d1714;
+        background: var(--brand-black);
         box-shadow: 0 26px 58px rgba(0,0,0,.30);
       }
 
@@ -4323,14 +4251,14 @@ export function CrystalStyles() {
       .cp-auth-bottom-text {
         margin: 0;
         text-align: center;
-        color: rgba(255,253,247,.58);
+        color: color-mix(in srgb, var(--surface-1) 58%, transparent);
         font-size: 12px;
       }
 
       .cp-auth-bottom-text button {
         border: 0;
         background: transparent;
-        color: #fffdf7;
+        color: var(--surface-1);
         cursor: pointer;
         font-size: 12px;
         font-weight: 850;
@@ -4342,38 +4270,38 @@ export function CrystalStyles() {
       }
 
       .cp-auth-form-box .cp-inline-message {
-        background: rgba(255,255,255,.10) !important;
-        border-color: rgba(255,255,255,.14) !important;
-        color: rgba(255,253,247,.88) !important;
+        background: color-mix(in srgb, var(--surface-1) 10%, transparent) !important;
+        border-color: color-mix(in srgb, var(--surface-1) 14%, transparent) !important;
+        color: color-mix(in srgb, var(--surface-1) 88%, transparent) !important;
       }
 
       .cp-auth-form-box .cp-inline-message.error {
         color: #ffd7ce !important;
         background: rgba(194,65,12,.16) !important;
-        border-color: rgba(255,255,255,.12) !important;
+        border-color: color-mix(in srgb, var(--surface-1) 12%, transparent) !important;
       }
 
       .cp-auth-form-box .cp-inline-message.success {
-        color: #dff4e4 !important;
-        background: rgba(142,182,155,.16) !important;
-        border-color: rgba(255,255,255,.12) !important;
+        color: var(--success-bg) !important;
+        background: rgba(255,138,61,.16) !important;
+        border-color: color-mix(in srgb, var(--surface-1) 12%, transparent) !important;
       }
 
       .cp-auth-form-box .cp-field-error {
         background: rgba(194,65,12,.20) !important;
-        border-color: rgba(255,255,255,.10) !important;
+        border-color: color-mix(in srgb, var(--surface-1) 10%, transparent) !important;
         color: #ffd7ce !important;
       }
 
       .cp-auth-form-box .cp-password-strength {
-        background: rgba(255,255,255,.10) !important;
-        border-color: rgba(255,255,255,.12) !important;
-        color: rgba(255,253,247,.78) !important;
+        background: color-mix(in srgb, var(--surface-1) 10%, transparent) !important;
+        border-color: color-mix(in srgb, var(--surface-1) 12%, transparent) !important;
+        color: color-mix(in srgb, var(--surface-1) 78%, transparent) !important;
       }
 
       .cp-auth-form-box .cp-password-strength.strong {
-        color: #dff4e4 !important;
-        background: rgba(142,182,155,.18) !important;
+        color: var(--success-bg) !important;
+        background: rgba(255,138,61,.18) !important;
       }
 
       @media (max-width: 980px) {
@@ -4432,7 +4360,7 @@ export function CrystalStyles() {
         right: -260px;
         top: -300px;
         border-radius: 999px;
-        background: radial-gradient(circle, rgba(142,182,155,.32), transparent 64%);
+        background: radial-gradient(circle, rgba(255,138,61,.32), transparent 64%);
         pointer-events: none;
       }
 
@@ -4448,8 +4376,8 @@ export function CrystalStyles() {
       .cp-home-lab-copy h1 {
         margin: 24px 0 22px;
         max-width: 920px;
-        color: var(--forest-950);
-        font-family: "Fraunces", Georgia, serif;
+        color: var(--text-strong);
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: clamp(50px, 6.3vw, 88px);
         line-height: .94;
         letter-spacing: -3.8px;
@@ -4482,8 +4410,8 @@ export function CrystalStyles() {
         border-radius: 42px;
         overflow: hidden;
         background:
-          linear-gradient(128deg, transparent 0 30%, rgba(142,182,155,.38) 36%, rgba(255,253,247,.16) 41%, transparent 52%),
-          repeating-linear-gradient(90deg, rgba(255,253,247,.12) 0 2px, rgba(20,45,39,.16) 2px 3px, transparent 3px 15px),
+          linear-gradient(128deg, transparent 0 30%, rgba(255,138,61,.38) 36%, color-mix(in srgb, var(--surface-1) 16%, transparent) 41%, transparent 52%),
+          repeating-linear-gradient(90deg, color-mix(in srgb, var(--surface-1) 12%, transparent) 0 2px, rgba(17,17,17,.16) 2px 3px, transparent 3px 15px),
           linear-gradient(135deg, var(--forest-950), var(--forest-800));
         box-shadow: var(--shadow-lg);
       }
@@ -4493,8 +4421,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(circle at 16% 0%, rgba(142,182,155,.34), transparent 32%),
-          radial-gradient(circle at 90% 90%, rgba(255,253,247,.14), transparent 30%);
+          radial-gradient(circle at 16% 0%, rgba(255,138,61,.34), transparent 32%),
+          radial-gradient(circle at 90% 90%, color-mix(in srgb, var(--surface-1) 14%, transparent), transparent 30%);
         pointer-events: none;
       }
 
@@ -4503,8 +4431,8 @@ export function CrystalStyles() {
         z-index: 2;
         width: min(calc(100% - 56px), 430px);
         border-radius: 34px;
-        border: 1px solid rgba(255,253,247,.44);
-        background: linear-gradient(145deg, rgba(255,253,247,.96), rgba(231,241,232,.88));
+        border: 1px solid color-mix(in srgb, var(--surface-1) 44%, transparent);
+        background: linear-gradient(145deg, color-mix(in srgb, var(--surface-1) 96%, transparent), color-mix(in srgb, var(--accent-subtle) 88%, transparent));
         box-shadow: var(--shadow-lg);
         padding: 28px;
       }
@@ -4538,8 +4466,8 @@ export function CrystalStyles() {
 
       .cp-home-lab-console h3 {
         margin: 0 0 22px;
-        color: var(--forest-950);
-        font-family: "Fraunces", Georgia, serif;
+        color: var(--text-strong);
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: 36px;
         line-height: 1.04;
         letter-spacing: -1px;
@@ -4548,7 +4476,7 @@ export function CrystalStyles() {
       .cp-home-lab-progress {
         height: 11px;
         border-radius: 999px;
-        background: rgba(35,83,71,.09);
+        background: rgba(255,106,0,.09);
         overflow: hidden;
         margin-bottom: 22px;
       }
@@ -4569,14 +4497,14 @@ export function CrystalStyles() {
       .cp-home-lab-console-grid div {
         border-radius: 18px;
         border: 1px solid var(--line);
-        background: rgba(255,253,247,.72);
+        background: color-mix(in srgb, var(--surface-1) 72%, transparent);
         padding: 14px;
       }
 
       .cp-home-lab-console-grid strong {
         display: block;
         margin-top: 6px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 15px;
       }
 
@@ -4585,8 +4513,8 @@ export function CrystalStyles() {
         z-index: 3;
         max-width: 245px;
         border-radius: 22px;
-        border: 1px solid rgba(255,253,247,.22);
-        background: rgba(20,45,39,.88);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 22%, transparent);
+        background: rgba(17,17,17,.88);
         color: var(--ivory);
         padding: 16px 18px;
         box-shadow: var(--shadow-md);
@@ -4602,7 +4530,7 @@ export function CrystalStyles() {
       }
 
       .cp-home-lab-float small {
-        color: rgba(255,253,247,.62);
+        color: color-mix(in srgb, var(--surface-1) 62%, transparent);
       }
 
       .cp-home-lab-float.one {
@@ -4618,7 +4546,7 @@ export function CrystalStyles() {
       .cp-home-lab-strip {
         overflow: hidden;
         background: var(--forest-950);
-        border-block: 1px solid rgba(255,253,247,.08);
+        border-block: 1px solid color-mix(in srgb, var(--surface-1) 8%, transparent);
         padding: 13px 0;
       }
 
@@ -4646,7 +4574,7 @@ export function CrystalStyles() {
       .cp-home-lab-stats-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        border: 1px solid rgba(255,253,247,.08);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 8%, transparent);
         border-radius: 28px;
         overflow: hidden;
       }
@@ -4654,8 +4582,8 @@ export function CrystalStyles() {
       .cp-home-lab-stat {
         padding: 28px 18px;
         text-align: center;
-        border-right: 1px solid rgba(255,253,247,.08);
-        background: rgba(255,253,247,.02);
+        border-right: 1px solid color-mix(in srgb, var(--surface-1) 8%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 2%, transparent);
       }
 
       .cp-home-lab-stat:last-child {
@@ -4672,7 +4600,7 @@ export function CrystalStyles() {
 
       .cp-home-lab-stat p {
         margin: 10px 0 0;
-        color: rgba(255,253,247,.64);
+        color: color-mix(in srgb, var(--surface-1) 64%, transparent);
         font-size: 11px;
         font-weight: 900;
         text-transform: uppercase;
@@ -4682,8 +4610,8 @@ export function CrystalStyles() {
       .cp-home-lab-title {
         margin: 14px 0 30px;
         max-width: 850px;
-        color: var(--forest-950);
-        font-family: "Fraunces", Georgia, serif;
+        color: var(--text-strong);
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: clamp(36px, 4.6vw, 62px);
         line-height: 1.02;
         letter-spacing: -2px;
@@ -4707,7 +4635,7 @@ export function CrystalStyles() {
         min-height: 260px;
         border-radius: 30px;
         border: 1px solid var(--line);
-        background: rgba(255,253,247,.78);
+        background: color-mix(in srgb, var(--surface-1) 78%, transparent);
         box-shadow: var(--shadow-sm);
         padding: 26px;
         backdrop-filter: blur(18px);
@@ -4720,8 +4648,8 @@ export function CrystalStyles() {
         inset: 0;
         pointer-events: none;
         background:
-          radial-gradient(circle at 0 0, rgba(142,182,155,.20), transparent 32%),
-          linear-gradient(180deg, rgba(255,253,247,.84), rgba(231,241,232,.30));
+          radial-gradient(circle at 0 0, rgba(255,138,61,.20), transparent 32%),
+          linear-gradient(180deg, color-mix(in srgb, var(--surface-1) 84%, transparent), color-mix(in srgb, var(--accent-subtle) 30%, transparent));
       }
 
       .cp-home-lab-pillar > *,
@@ -4737,8 +4665,8 @@ export function CrystalStyles() {
         border-radius: 999px;
         padding: 7px 11px;
         color: var(--forest-800);
-        background: rgba(142,182,155,.16);
-        border: 1px solid rgba(142,182,155,.28);
+        background: rgba(255,138,61,.16);
+        border: 1px solid rgba(255,138,61,.28);
         font-size: 10px;
         font-weight: 950;
         letter-spacing: .8px;
@@ -4749,8 +4677,8 @@ export function CrystalStyles() {
       .cp-home-lab-pillar h3,
       .cp-home-lab-workspace-card h3 {
         margin: 0 0 10px;
-        color: var(--forest-950);
-        font-family: "Fraunces", Georgia, serif;
+        color: var(--text-strong);
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: 25px;
         line-height: 1.08;
         letter-spacing: -.6px;
@@ -4771,8 +4699,8 @@ export function CrystalStyles() {
 
       .cp-home-lab-workflow-section .cp-section-label {
         color: var(--sage-300);
-        background: rgba(255,253,247,.06);
-        border-color: rgba(255,253,247,.12);
+        background: color-mix(in srgb, var(--surface-1) 6%, transparent);
+        border-color: color-mix(in srgb, var(--surface-1) 12%, transparent);
       }
 
       .cp-home-lab-workflow {
@@ -4785,8 +4713,8 @@ export function CrystalStyles() {
         position: relative;
         min-height: 240px;
         border-radius: 26px;
-        border: 1px solid rgba(255,253,247,.10);
-        background: rgba(255,253,247,.055);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 10%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 5.5%, transparent);
         padding: 22px;
         overflow: hidden;
       }
@@ -4812,7 +4740,7 @@ export function CrystalStyles() {
         align-items: center;
         justify-content: center;
         background: var(--sage-500);
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 12px;
         font-weight: 950;
         margin-bottom: 24px;
@@ -4830,7 +4758,7 @@ export function CrystalStyles() {
         position: relative;
         z-index: 1;
         margin: 0;
-        color: rgba(255,253,247,.62);
+        color: color-mix(in srgb, var(--surface-1) 62%, transparent);
         font-size: 12.5px;
         line-height: 1.7;
       }
@@ -4858,7 +4786,7 @@ export function CrystalStyles() {
       .cp-home-lab-workspace-card em {
         flex: 0 0 auto;
         border-radius: 999px;
-        background: rgba(35,83,71,.08);
+        background: rgba(255,106,0,.08);
         color: var(--forest-800);
         padding: 6px 9px;
         font-size: 9px;
@@ -4868,8 +4796,8 @@ export function CrystalStyles() {
 
       .cp-home-lab-audience-section {
         background:
-          radial-gradient(circle at 8% 0%, rgba(142,182,155,.18), transparent 32%),
-          linear-gradient(180deg, rgba(231,241,232,.24), rgba(255,255,255,.70));
+          radial-gradient(circle at 8% 0%, rgba(255,138,61,.18), transparent 32%),
+          linear-gradient(180deg, color-mix(in srgb, var(--accent-subtle) 24%, transparent), color-mix(in srgb, var(--surface-1) 70%, transparent));
       }
 
       .cp-home-lab-audience-grid {
@@ -4900,7 +4828,7 @@ export function CrystalStyles() {
         align-items: center;
         border-radius: 20px;
         border: 1px solid var(--line);
-        background: rgba(255,253,247,.78);
+        background: color-mix(in srgb, var(--surface-1) 78%, transparent);
         box-shadow: var(--shadow-sm);
         padding: 14px;
       }
@@ -4919,7 +4847,7 @@ export function CrystalStyles() {
       }
 
       .cp-home-lab-audience-item strong {
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 14px;
       }
 
@@ -4929,7 +4857,7 @@ export function CrystalStyles() {
         padding: clamp(68px, 8vw, 100px) 0;
         color: var(--ivory);
         background:
-          radial-gradient(circle at 16% 0%, rgba(142,182,155,.22), transparent 34%),
+          radial-gradient(circle at 16% 0%, rgba(255,138,61,.22), transparent 34%),
           linear-gradient(135deg, var(--forest-950), var(--forest-800));
       }
 
@@ -4938,8 +4866,8 @@ export function CrystalStyles() {
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(128deg, transparent 0 30%, rgba(142,182,155,.24) 36%, rgba(255,253,247,.12) 41%, transparent 52%),
-          repeating-linear-gradient(90deg, rgba(255,253,247,.08) 0 2px, rgba(20,45,39,.18) 2px 3px, transparent 3px 15px);
+          linear-gradient(128deg, transparent 0 30%, rgba(255,138,61,.24) 36%, color-mix(in srgb, var(--surface-1) 12%, transparent) 41%, transparent 52%),
+          repeating-linear-gradient(90deg, color-mix(in srgb, var(--surface-1) 8%, transparent) 0 2px, rgba(17,17,17,.18) 2px 3px, transparent 3px 15px);
         pointer-events: none;
       }
 
@@ -4954,14 +4882,14 @@ export function CrystalStyles() {
 
       .cp-home-lab-outcome .cp-section-label {
         color: var(--sage-300);
-        background: rgba(255,253,247,.08);
-        border-color: rgba(255,253,247,.16);
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent);
+        border-color: color-mix(in srgb, var(--surface-1) 16%, transparent);
       }
 
       .cp-home-lab-outcome-copy h2 {
         margin: 16px 0 12px;
         color: var(--ivory);
-        font-family: "Fraunces", Georgia, serif;
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: clamp(36px, 4.6vw, 68px);
         line-height: .98;
         letter-spacing: -2px;
@@ -4970,7 +4898,7 @@ export function CrystalStyles() {
       .cp-home-lab-outcome-copy p {
         max-width: 560px;
         margin: 0;
-        color: rgba(255,253,247,.68);
+        color: color-mix(in srgb, var(--surface-1) 68%, transparent);
         font-size: 15px;
         line-height: 1.8;
       }
@@ -4986,8 +4914,8 @@ export function CrystalStyles() {
         gap: 12px;
         align-items: center;
         border-radius: 18px;
-        border: 1px solid rgba(255,253,247,.12);
-        background: rgba(255,253,247,.08);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 12%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent);
         padding: 13px;
       }
 
@@ -4999,13 +4927,13 @@ export function CrystalStyles() {
         align-items: center;
         justify-content: center;
         background: var(--sage-500);
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 12px;
         font-weight: 950;
       }
 
       .cp-home-lab-outcome-item strong {
-        color: rgba(255,253,247,.88);
+        color: color-mix(in srgb, var(--surface-1) 88%, transparent);
         font-size: 14px;
       }
 
@@ -5082,7 +5010,7 @@ export function CrystalStyles() {
 
         .cp-home-lab-stat {
           border-right: 0;
-          border-bottom: 1px solid rgba(255,253,247,.08);
+          border-bottom: 1px solid color-mix(in srgb, var(--surface-1) 8%, transparent);
         }
 
         .cp-home-lab-stat:last-child {
@@ -5099,8 +5027,8 @@ export function CrystalStyles() {
         padding-top: clamp(74px, 9vw, 128px);
         padding-bottom: clamp(54px, 7vw, 88px);
         background:
-          radial-gradient(circle at 6% 4%, rgba(142,182,155,.18), transparent 30%),
-          radial-gradient(circle at 92% 10%, rgba(35,83,71,.09), transparent 32%);
+          radial-gradient(circle at 6% 4%, rgba(255,138,61,.18), transparent 30%),
+          radial-gradient(circle at 92% 10%, rgba(255,106,0,.09), transparent 32%);
       }
 
       .cp-home-lab-hero-v2 .cp-container,
@@ -5122,7 +5050,7 @@ export function CrystalStyles() {
         top: 8%;
         width: 1px;
         height: 82%;
-        background: linear-gradient(180deg, transparent, rgba(35,83,71,.16), transparent);
+        background: linear-gradient(180deg, transparent, rgba(255,106,0,.16), transparent);
         pointer-events: none;
       }
 
@@ -5142,8 +5070,8 @@ export function CrystalStyles() {
         max-width: 100% !important;
         width: 100%;
         margin: 24px 0 22px;
-        color: var(--forest-950);
-        font-family: "Fraunces", Georgia, serif;
+        color: var(--text-strong);
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: clamp(56px, 5.5vw, 102px) !important;
         line-height: .92 !important;
         letter-spacing: -3.6px !important;
@@ -5191,13 +5119,13 @@ export function CrystalStyles() {
 
       .cp-home-lab-proof-cloud span {
         border-radius: 999px;
-        border: 1px solid rgba(35,83,71,.12);
-        background: rgba(255,253,247,.78);
+        border: 1px solid rgba(255,106,0,.12);
+        background: color-mix(in srgb, var(--surface-1) 78%, transparent);
         color: var(--forest-800);
         padding: 9px 13px;
         font-size: 12px;
         font-weight: 850;
-        box-shadow: 0 12px 28px rgba(20,45,39,.055);
+        box-shadow: 0 12px 28px rgba(17,17,17,.055);
         backdrop-filter: blur(14px);
       }
 
@@ -5216,9 +5144,9 @@ export function CrystalStyles() {
         display: grid;
         place-items: center;
         background:
-          radial-gradient(circle at 50% 50%, rgba(142,182,155,.24), transparent 28%),
-          linear-gradient(128deg, transparent 0 30%, rgba(142,182,155,.38) 36%, rgba(255,253,247,.16) 41%, transparent 52%),
-          repeating-linear-gradient(90deg, rgba(255,253,247,.10) 0 2px, rgba(20,45,39,.15) 2px 3px, transparent 3px 15px),
+          radial-gradient(circle at 50% 50%, rgba(255,138,61,.24), transparent 28%),
+          linear-gradient(128deg, transparent 0 30%, rgba(255,138,61,.38) 36%, color-mix(in srgb, var(--surface-1) 16%, transparent) 41%, transparent 52%),
+          repeating-linear-gradient(90deg, color-mix(in srgb, var(--surface-1) 10%, transparent) 0 2px, rgba(17,17,17,.15) 2px 3px, transparent 3px 15px),
           linear-gradient(135deg, var(--forest-950), var(--forest-800));
         box-shadow: var(--shadow-lg);
       }
@@ -5227,7 +5155,7 @@ export function CrystalStyles() {
         position: absolute;
         z-index: 1;
         border-radius: 999px;
-        border: 1px solid rgba(255,253,247,.18);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 18%, transparent);
         pointer-events: none;
       }
 
@@ -5240,7 +5168,7 @@ export function CrystalStyles() {
       .cp-home-lab-orbit-ring.two {
         width: 310px;
         height: 310px;
-        border-color: rgba(142,182,155,.35);
+        border-color: rgba(255,138,61,.35);
       }
 
       .cp-home-lab-orbit-nodes {
@@ -5254,8 +5182,8 @@ export function CrystalStyles() {
         position: absolute;
         display: inline-flex;
         border-radius: 999px;
-        border: 1px solid rgba(255,253,247,.18);
-        background: rgba(20,45,39,.74);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 18%, transparent);
+        background: rgba(17,17,17,.74);
         color: var(--ivory);
         padding: 8px 11px;
         font-size: 11px;
@@ -5276,8 +5204,8 @@ export function CrystalStyles() {
         z-index: 3;
         width: min(calc(100% - 70px), 470px);
         border-radius: 34px;
-        border: 1px solid rgba(255,253,247,.44);
-        background: linear-gradient(145deg, rgba(255,253,247,.96), rgba(231,241,232,.88));
+        border: 1px solid color-mix(in srgb, var(--surface-1) 44%, transparent);
+        background: linear-gradient(145deg, color-mix(in srgb, var(--surface-1) 96%, transparent), color-mix(in srgb, var(--accent-subtle) 88%, transparent));
         box-shadow: var(--shadow-lg);
         padding: 30px;
         transform: translateZ(0);
@@ -5312,8 +5240,8 @@ export function CrystalStyles() {
 
       .cp-home-lab-console h3 {
         margin: 0 0 22px;
-        color: var(--forest-950);
-        font-family: "Fraunces", Georgia, serif;
+        color: var(--text-strong);
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: 36px;
         line-height: 1.04;
         letter-spacing: -1px;
@@ -5322,7 +5250,7 @@ export function CrystalStyles() {
       .cp-home-lab-progress {
         height: 11px;
         border-radius: 999px;
-        background: rgba(35,83,71,.09);
+        background: rgba(255,106,0,.09);
         overflow: hidden;
         margin-bottom: 22px;
       }
@@ -5343,14 +5271,14 @@ export function CrystalStyles() {
       .cp-home-lab-console-grid div {
         border-radius: 18px;
         border: 1px solid var(--line);
-        background: rgba(255,253,247,.72);
+        background: color-mix(in srgb, var(--surface-1) 72%, transparent);
         padding: 14px;
       }
 
       .cp-home-lab-console-grid strong {
         display: block;
         margin-top: 6px;
-        color: var(--forest-950);
+        color: var(--text-strong);
         font-size: 15px;
       }
 
@@ -5359,8 +5287,8 @@ export function CrystalStyles() {
         z-index: 3;
         max-width: 255px;
         border-radius: 22px;
-        border: 1px solid rgba(255,253,247,.22);
-        background: rgba(20,45,39,.88);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 22%, transparent);
+        background: rgba(17,17,17,.88);
         color: var(--ivory);
         padding: 16px 18px;
         box-shadow: var(--shadow-md);
@@ -5376,7 +5304,7 @@ export function CrystalStyles() {
       }
 
       .cp-home-lab-float small {
-        color: rgba(255,253,247,.62);
+        color: color-mix(in srgb, var(--surface-1) 62%, transparent);
       }
 
       .cp-home-lab-float.one {
@@ -5406,8 +5334,8 @@ export function CrystalStyles() {
       .cp-home-lab-stats-v2 .cp-home-lab-stat {
         border: 1px solid var(--line) !important;
         border-radius: 28px;
-        background: rgba(255,253,247,.78);
-        color: var(--forest-950);
+        background: color-mix(in srgb, var(--surface-1) 78%, transparent);
+        color: var(--text-strong);
         box-shadow: var(--shadow-sm);
         backdrop-filter: blur(18px);
       }
@@ -5423,7 +5351,7 @@ export function CrystalStyles() {
       .cp-home-lab-intro-v2 {
         padding-top: clamp(54px, 7vw, 86px);
         background:
-          radial-gradient(circle at 12% 0%, rgba(142,182,155,.16), transparent 32%);
+          radial-gradient(circle at 12% 0%, rgba(255,138,61,.16), transparent 32%);
       }
 
       .cp-home-lab-pillar-grid-v2 {
@@ -5434,7 +5362,7 @@ export function CrystalStyles() {
         min-height: 340px;
         border-radius: 36px;
         padding: 30px;
-        background: rgba(255,253,247,.72);
+        background: color-mix(in srgb, var(--surface-1) 72%, transparent);
       }
 
       .cp-home-lab-pillar-v2:after {
@@ -5445,9 +5373,9 @@ export function CrystalStyles() {
         height: 72px;
         border-radius: 24px;
         background:
-          linear-gradient(128deg, transparent 0 32%, rgba(142,182,155,.34) 40%, transparent 54%),
-          rgba(35,83,71,.08);
-        border: 1px solid rgba(35,83,71,.10);
+          linear-gradient(128deg, transparent 0 32%, rgba(255,138,61,.34) 40%, transparent 54%),
+          rgba(255,106,0,.08);
+        border: 1px solid rgba(255,106,0,.10);
         pointer-events: none;
       }
 
@@ -5455,8 +5383,8 @@ export function CrystalStyles() {
         position: absolute !important;
         right: 24px;
         top: 20px;
-        color: rgba(35,83,71,.08);
-        font-family: "Fraunces", Georgia, serif;
+        color: rgba(255,106,0,.08);
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: 74px;
         line-height: 1;
         font-weight: 800;
@@ -5464,7 +5392,7 @@ export function CrystalStyles() {
 
       .cp-home-lab-workflow-section-v2 {
         background:
-          radial-gradient(circle at 12% 0%, rgba(142,182,155,.18), transparent 30%),
+          radial-gradient(circle at 12% 0%, rgba(255,138,61,.18), transparent 30%),
           linear-gradient(135deg, var(--forest-950), var(--forest-900)) !important;
       }
 
@@ -5474,7 +5402,7 @@ export function CrystalStyles() {
 
       .cp-home-lab-step-v2 {
         border-radius: 30px;
-        background: rgba(255,253,247,.065);
+        background: color-mix(in srgb, var(--surface-1) 6.5%, transparent);
         backdrop-filter: blur(14px);
       }
 
@@ -5486,14 +5414,14 @@ export function CrystalStyles() {
         border-radius: 999px;
         right: -44px;
         bottom: -44px;
-        background: radial-gradient(circle, rgba(142,182,155,.24), transparent 68%);
+        background: radial-gradient(circle, rgba(255,138,61,.24), transparent 68%);
         pointer-events: none;
       }
 
       .cp-home-lab-workspace-section-v2 {
         background:
-          radial-gradient(circle at 88% 0%, rgba(142,182,155,.15), transparent 30%),
-          linear-gradient(180deg, rgba(255,255,255,.72), rgba(231,241,232,.24));
+          radial-gradient(circle at 88% 0%, rgba(255,138,61,.15), transparent 30%),
+          linear-gradient(180deg, color-mix(in srgb, var(--surface-1) 72%, transparent), color-mix(in srgb, var(--accent-subtle) 24%, transparent));
       }
 
       .cp-home-lab-workspace-grid-v2 {
@@ -5513,7 +5441,7 @@ export function CrystalStyles() {
 
       .cp-home-lab-workspace-card-v2.accent-dark:before {
         background:
-          linear-gradient(128deg, transparent 0 34%, rgba(142,182,155,.24) 42%, transparent 56%),
+          linear-gradient(128deg, transparent 0 34%, rgba(255,138,61,.24) 42%, transparent 56%),
           linear-gradient(135deg, var(--forest-950), var(--forest-800));
       }
 
@@ -5522,39 +5450,39 @@ export function CrystalStyles() {
       }
 
       .cp-home-lab-workspace-card-v2.accent-dark p {
-        color: rgba(255,253,247,.70);
+        color: color-mix(in srgb, var(--surface-1) 70%, transparent);
       }
 
       .cp-home-lab-workspace-card-v2.accent-dark div span {
         color: var(--ivory);
-        background: rgba(255,253,247,.12);
-        border-color: rgba(255,253,247,.16);
+        background: color-mix(in srgb, var(--surface-1) 12%, transparent);
+        border-color: color-mix(in srgb, var(--surface-1) 16%, transparent);
       }
 
       .cp-home-lab-workspace-card-v2.accent-dark em {
-        color: var(--forest-950);
+        color: var(--text-strong);
         background: var(--sage-500);
       }
 
       .cp-home-lab-workspace-card-v2.accent-forest {
         background:
-          linear-gradient(145deg, rgba(35,83,71,.12), rgba(255,253,247,.72));
+          linear-gradient(145deg, rgba(255,106,0,.12), color-mix(in srgb, var(--surface-1) 72%, transparent));
       }
 
       .cp-home-lab-workspace-card-v2.accent-sage {
         background:
-          linear-gradient(145deg, rgba(142,182,155,.24), rgba(255,253,247,.78));
+          linear-gradient(145deg, rgba(255,138,61,.24), color-mix(in srgb, var(--surface-1) 78%, transparent));
       }
 
       .cp-home-lab-workspace-card-v2.accent-mint {
         background:
-          linear-gradient(145deg, rgba(231,241,232,.76), rgba(255,253,247,.88));
+          linear-gradient(145deg, color-mix(in srgb, var(--accent-subtle) 76%, transparent), color-mix(in srgb, var(--surface-1) 88%, transparent));
       }
 
       .cp-home-lab-audience-section-v2 {
         background:
-          radial-gradient(circle at 8% 8%, rgba(142,182,155,.15), transparent 30%),
-          linear-gradient(180deg, rgba(247,250,245,.92), rgba(255,255,255,.72));
+          radial-gradient(circle at 8% 8%, rgba(255,138,61,.15), transparent 30%),
+          linear-gradient(180deg, color-mix(in srgb, var(--page-bg) 92%, transparent), color-mix(in srgb, var(--surface-1) 72%, transparent));
       }
 
       .cp-home-lab-audience-list-v2 .cp-home-lab-audience-item {
@@ -5572,8 +5500,8 @@ export function CrystalStyles() {
 
       .cp-home-lab-live-section-v2 {
         background:
-          radial-gradient(circle at 92% 0%, rgba(142,182,155,.14), transparent 30%),
-          linear-gradient(180deg, rgba(231,241,232,.22), rgba(255,255,255,.72));
+          radial-gradient(circle at 92% 0%, rgba(255,138,61,.14), transparent 30%),
+          linear-gradient(180deg, color-mix(in srgb, var(--accent-subtle) 22%, transparent), color-mix(in srgb, var(--surface-1) 72%, transparent));
       }
 
       .cp-home-lab-outcome-v2 {
@@ -5716,7 +5644,7 @@ export function CrystalStyles() {
         margin: 0 !important;
         display: block !important;
         overflow: hidden !important;
-        background: #10261f !important;
+        background: var(--brand-black) !important;
       }
 
       .cp-auth-shell-full {
@@ -5740,7 +5668,7 @@ export function CrystalStyles() {
         background:
           linear-gradient(90deg, rgba(4, 14, 11, .52), rgba(13, 37, 31, .30)),
           var(--auth-bg-image),
-          linear-gradient(135deg, #142d27, #235347) !important;
+          linear-gradient(135deg, var(--brand-black), var(--brand-orange)) !important;
         background-size: auto, cover, auto !important;
         background-position: center, center, center !important;
         background-repeat: no-repeat !important;
@@ -5752,7 +5680,7 @@ export function CrystalStyles() {
         inset: 0;
         z-index: 0;
         background:
-          radial-gradient(circle at 18% 10%, rgba(142,182,155,.16), transparent 32%),
+          radial-gradient(circle at 18% 10%, rgba(255,138,61,.16), transparent 32%),
           radial-gradient(circle at 86% 84%, rgba(0,0,0,.34), transparent 38%),
           linear-gradient(90deg, rgba(0,0,0,.30), rgba(0,0,0,.08));
         pointer-events: none;
@@ -5766,7 +5694,7 @@ export function CrystalStyles() {
         background:
           repeating-linear-gradient(
             90deg,
-            rgba(255,255,255,.018) 0 1px,
+            color-mix(in srgb, var(--surface-1) 1.8%, transparent) 0 1px,
             transparent 1px 15px
           );
         pointer-events: none;
@@ -5780,10 +5708,10 @@ export function CrystalStyles() {
         display: inline-flex;
         align-items: center;
         gap: 12px;
-        border: 1px solid rgba(255,255,255,.16);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 16%, transparent);
         border-radius: 999px;
         background: rgba(7, 18, 15, .44);
-        color: #fffdf7;
+        color: var(--surface-1);
         padding: 9px 15px 9px 9px;
         cursor: pointer;
         backdrop-filter: blur(18px);
@@ -5798,7 +5726,7 @@ export function CrystalStyles() {
       .cp-auth-top-logo:hover {
         transform: translateY(-2px);
         background: rgba(7, 18, 15, .64);
-        border-color: rgba(255,255,255,.28);
+        border-color: color-mix(in srgb, var(--surface-1) 28%, transparent);
       }
 
       .cp-auth-logo-mark {
@@ -5808,9 +5736,9 @@ export function CrystalStyles() {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, #8EB69B, #E7F1E8);
-        color: #10261f;
-        font-family: "Fraunces", Georgia, serif;
+        background: linear-gradient(135deg, var(--brand-orange-soft), var(--accent-subtle));
+        color: var(--text-strong);
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: 22px;
         font-weight: 900;
         line-height: 1;
@@ -5823,14 +5751,14 @@ export function CrystalStyles() {
       }
 
       .cp-auth-logo-text strong {
-        color: #fffdf7;
+        color: var(--surface-1);
         font-size: 14px;
         font-weight: 950;
         letter-spacing: -.2px;
       }
 
       .cp-auth-logo-text small {
-        color: rgba(255,253,247,.58);
+        color: color-mix(in srgb, var(--surface-1) 58%, transparent);
         font-size: 9px;
         font-weight: 850;
         text-transform: uppercase;
@@ -5852,7 +5780,7 @@ export function CrystalStyles() {
         flex-direction: column !important;
         justify-content: flex-end !important;
         padding: clamp(118px, 9vw, 150px) clamp(28px, 5vw, 76px) clamp(42px, 6vw, 86px) !important;
-        color: #fffdf7 !important;
+        color: var(--surface-1) !important;
         pointer-events: none !important;
       }
 
@@ -5875,9 +5803,9 @@ export function CrystalStyles() {
         width: fit-content;
         border-radius: 999px;
         padding: 9px 15px !important;
-        border: 1px solid rgba(255,255,255,.18);
-        background: rgba(255,255,255,.10) !important;
-        color: rgba(255,253,247,.84);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 18%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 10%, transparent) !important;
+        color: color-mix(in srgb, var(--surface-1) 84%, transparent);
         font-size: 12px !important;
         font-weight: 950;
         text-transform: uppercase;
@@ -5889,8 +5817,8 @@ export function CrystalStyles() {
       .cp-auth-image-side h2 {
         max-width: 760px !important;
         margin: 22px 0 10px !important;
-        color: #fffdf7 !important;
-        font-family: "Fraunces", Georgia, serif !important;
+        color: var(--surface-1) !important;
+        font-family: "Poppins", Inter, system-ui, sans-serif !important;
         font-size: clamp(56px, 6.6vw, 108px) !important;
         line-height: .88 !important;
         letter-spacing: -4.6px !important;
@@ -5900,8 +5828,8 @@ export function CrystalStyles() {
       .cp-auth-kicker {
         display: block;
         max-width: 760px;
-        color: #8EB69B;
-        font-family: "Fraunces", Georgia, serif;
+        color: var(--brand-orange-soft);
+        font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
         font-size: clamp(34px, 4vw, 64px);
         line-height: .96;
         letter-spacing: -2.2px;
@@ -5912,7 +5840,7 @@ export function CrystalStyles() {
       .cp-auth-image-side p {
         max-width: 620px !important;
         margin: 0 !important;
-        color: rgba(255,253,247,.76) !important;
+        color: color-mix(in srgb, var(--surface-1) 76%, transparent) !important;
         font-size: clamp(16px, 1.35vw, 21px) !important;
         line-height: 1.75 !important;
         text-shadow: 0 16px 44px rgba(0,0,0,.22);
@@ -5936,9 +5864,9 @@ export function CrystalStyles() {
         display: inline-flex;
         width: fit-content;
         border-radius: 999px;
-        border: 1px solid rgba(255,255,255,.16);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 16%, transparent);
         background: rgba(7, 18, 15, .38);
-        color: rgba(255,253,247,.74);
+        color: color-mix(in srgb, var(--surface-1) 74%, transparent);
         padding: 8px 12px;
         font-size: 11px;
         font-weight: 900;
@@ -5975,14 +5903,14 @@ export function CrystalStyles() {
           linear-gradient(
             145deg,
             rgba(14, 36, 30, .54),
-            rgba(35, 83, 71, .27)
+            rgba(255,106,0,.27)
           ) !important;
-        border-left: 1px solid rgba(255,255,255,.10) !important;
-        border-right: 1px solid rgba(255,255,255,.10) !important;
+        border-left: 1px solid color-mix(in srgb, var(--surface-1) 10%, transparent) !important;
+        border-right: 1px solid color-mix(in srgb, var(--surface-1) 10%, transparent) !important;
         box-shadow:
           0 0 76px rgba(0,0,0,.22),
-          inset 1px 0 0 rgba(255,255,255,.08),
-          inset -1px 0 0 rgba(255,255,255,.06) !important;
+          inset 1px 0 0 color-mix(in srgb, var(--surface-1) 8%, transparent),
+          inset -1px 0 0 color-mix(in srgb, var(--surface-1) 6%, transparent) !important;
         transition: transform .54s cubic-bezier(.16, 1, .3, 1) !important;
         will-change: transform !important;
         backface-visibility: hidden !important;
@@ -6000,11 +5928,11 @@ export function CrystalStyles() {
           linear-gradient(
             128deg,
             transparent 0 30%,
-            rgba(255,255,255,.10) 36%,
-            rgba(142,182,155,.08) 42%,
+            color-mix(in srgb, var(--surface-1) 10%, transparent) 36%,
+            rgba(255,138,61,.08) 42%,
             transparent 54%
           ),
-          radial-gradient(circle at 12% 0%, rgba(142,182,155,.17), transparent 34%),
+          radial-gradient(circle at 12% 0%, rgba(255,138,61,.17), transparent 34%),
           radial-gradient(circle at 88% 100%, rgba(0,0,0,.24), transparent 36%);
         pointer-events: none;
       }
@@ -6015,7 +5943,7 @@ export function CrystalStyles() {
         width: min(440px, 100%) !important;
         max-height: calc(100vh - 112px) !important;
         overflow: auto !important;
-        color: #fffdf7 !important;
+        color: var(--surface-1) !important;
         padding: clamp(20px, 2.8vw, 30px) !important;
         border: 0 !important;
         background: transparent !important;
@@ -6039,7 +5967,7 @@ export function CrystalStyles() {
       }
 
       .cp-auth-form-box::-webkit-scrollbar-thumb {
-        background: rgba(255,255,255,.20);
+        background: color-mix(in srgb, var(--surface-1) 20%, transparent);
         border-radius: 999px;
       }
 
@@ -6057,9 +5985,9 @@ export function CrystalStyles() {
         display: inline-flex;
         width: fit-content;
         border-radius: 999px;
-        border: 1px solid rgba(255,255,255,.14);
-        background: rgba(255,255,255,.08);
-        color: rgba(255,253,247,.72);
+        border: 1px solid color-mix(in srgb, var(--surface-1) 14%, transparent);
+        background: color-mix(in srgb, var(--surface-1) 8%, transparent);
+        color: color-mix(in srgb, var(--surface-1) 72%, transparent);
         padding: 7px 13px;
         font-size: 10px;
         font-weight: 950;
@@ -6070,8 +5998,8 @@ export function CrystalStyles() {
 
       .cp-auth-title h1 {
         margin: 0 0 10px !important;
-        color: #fffdf7 !important;
-        font-family: "Plus Jakarta Sans", Inter, sans-serif !important;
+        color: var(--surface-1) !important;
+        font-family: "Poppins", Inter, system-ui, sans-serif !important;
         font-size: clamp(34px, 4vw, 50px) !important;
         line-height: 1.04 !important;
         letter-spacing: -1.8px !important;
@@ -6080,7 +6008,7 @@ export function CrystalStyles() {
 
       .cp-auth-title p {
         margin: 0 !important;
-        color: rgba(255,253,247,.60) !important;
+        color: color-mix(in srgb, var(--surface-1) 60%, transparent) !important;
         font-size: 13px !important;
         line-height: 1.7 !important;
       }
@@ -6107,7 +6035,7 @@ export function CrystalStyles() {
 
       .cp-auth-clean-field label,
       .cp-auth-clean-field span {
-        color: rgba(255,253,247,.86) !important;
+        color: color-mix(in srgb, var(--surface-1) 86%, transparent) !important;
         font-size: 13px !important;
         font-weight: 850 !important;
       }
@@ -6115,32 +6043,32 @@ export function CrystalStyles() {
       .cp-auth-line-input {
         width: 100% !important;
         border: 0 !important;
-        border-bottom: 1px solid rgba(255,255,255,.22) !important;
+        border-bottom: 1px solid color-mix(in srgb, var(--surface-1) 22%, transparent) !important;
         border-radius: 0 !important;
         background: transparent !important;
-        color: #fffdf7 !important;
+        color: var(--surface-1) !important;
         min-height: 44px !important;
         padding: 8px 0 11px !important;
         outline: none !important;
         font-size: 14px !important;
-        font-family: "Plus Jakarta Sans", Inter, sans-serif !important;
+        font-family: "Poppins", Inter, system-ui, sans-serif !important;
         transition:
           border-color .2s ease,
           box-shadow .2s ease !important;
       }
 
       .cp-auth-line-input::placeholder {
-        color: rgba(255,253,247,.40) !important;
+        color: color-mix(in srgb, var(--surface-1) 40%, transparent) !important;
       }
 
       .cp-auth-line-input:focus {
-        border-bottom-color: rgba(142,182,155,.96) !important;
-        box-shadow: 0 10px 22px rgba(142,182,155,.06) !important;
+        border-bottom-color: rgba(255,138,61,.96) !important;
+        box-shadow: 0 10px 22px rgba(255,138,61,.06) !important;
       }
 
       .cp-auth-line-input option {
-        color: #142d27 !important;
-        background: #fffdf7 !important;
+        color: var(--text-strong) !important;
+        background: var(--surface-1) !important;
       }
 
       .cp-auth-row {
@@ -6149,7 +6077,7 @@ export function CrystalStyles() {
         align-items: center !important;
         gap: 16px !important;
         flex-wrap: wrap !important;
-        color: rgba(255,253,247,.60) !important;
+        color: color-mix(in srgb, var(--surface-1) 60%, transparent) !important;
         font-size: 12px !important;
       }
 
@@ -6161,13 +6089,13 @@ export function CrystalStyles() {
       }
 
       .cp-auth-check input {
-        accent-color: #8eb69b !important;
+        accent-color: var(--brand-orange-soft) !important;
       }
 
       .cp-auth-link {
         border: 0 !important;
         background: transparent !important;
-        color: rgba(255,253,247,.88) !important;
+        color: color-mix(in srgb, var(--surface-1) 88%, transparent) !important;
         cursor: pointer !important;
         padding: 0 !important;
         font-size: 12px !important;
@@ -6183,8 +6111,8 @@ export function CrystalStyles() {
         min-height: 54px !important;
         border: 0 !important;
         border-radius: 7px !important;
-        background: #050908 !important;
-        color: #fffdf7 !important;
+        background: var(--brand-black) !important;
+        color: var(--surface-1) !important;
         cursor: pointer !important;
         font-size: 14px !important;
         font-weight: 950 !important;
@@ -6197,7 +6125,7 @@ export function CrystalStyles() {
 
       .cp-auth-submit:hover {
         transform: translateY(-2px) !important;
-        background: #0d1714 !important;
+        background: var(--brand-black) !important;
         box-shadow: 0 26px 58px rgba(0,0,0,.30) !important;
       }
 
@@ -6210,14 +6138,14 @@ export function CrystalStyles() {
       .cp-auth-bottom-text {
         margin: 0 !important;
         text-align: center !important;
-        color: rgba(255,253,247,.58) !important;
+        color: color-mix(in srgb, var(--surface-1) 58%, transparent) !important;
         font-size: 12px !important;
       }
 
       .cp-auth-bottom-text button {
         border: 0 !important;
         background: transparent !important;
-        color: #fffdf7 !important;
+        color: var(--surface-1) !important;
         cursor: pointer !important;
         font-size: 12px !important;
         font-weight: 850 !important;
@@ -6229,26 +6157,26 @@ export function CrystalStyles() {
       }
 
       .cp-auth-form-box .cp-inline-message {
-        background: rgba(255,255,255,.10) !important;
-        border-color: rgba(255,255,255,.14) !important;
-        color: rgba(255,253,247,.88) !important;
+        background: color-mix(in srgb, var(--surface-1) 10%, transparent) !important;
+        border-color: color-mix(in srgb, var(--surface-1) 14%, transparent) !important;
+        color: color-mix(in srgb, var(--surface-1) 88%, transparent) !important;
       }
 
       .cp-auth-form-box .cp-inline-message.error {
         color: #ffd7ce !important;
         background: rgba(194,65,12,.16) !important;
-        border-color: rgba(255,255,255,.12) !important;
+        border-color: color-mix(in srgb, var(--surface-1) 12%, transparent) !important;
       }
 
       .cp-auth-form-box .cp-inline-message.success {
-        color: #dff4e4 !important;
-        background: rgba(142,182,155,.16) !important;
-        border-color: rgba(255,255,255,.12) !important;
+        color: var(--success-bg) !important;
+        background: rgba(255,138,61,.16) !important;
+        border-color: color-mix(in srgb, var(--surface-1) 12%, transparent) !important;
       }
 
       .cp-auth-form-box .cp-field-error {
         background: rgba(194,65,12,.20) !important;
-        border-color: rgba(255,255,255,.10) !important;
+        border-color: color-mix(in srgb, var(--surface-1) 10%, transparent) !important;
         color: #ffd7ce !important;
       }
 
@@ -6256,17 +6184,17 @@ export function CrystalStyles() {
         display: inline-flex !important;
         width: fit-content !important;
         border-radius: 999px !important;
-        border: 1px solid rgba(255,255,255,.12) !important;
-        background: rgba(255,255,255,.10) !important;
-        color: rgba(255,253,247,.78) !important;
+        border: 1px solid color-mix(in srgb, var(--surface-1) 12%, transparent) !important;
+        background: color-mix(in srgb, var(--surface-1) 10%, transparent) !important;
+        color: color-mix(in srgb, var(--surface-1) 78%, transparent) !important;
         padding: 5px 8px !important;
         font-size: 10px !important;
         font-weight: 850 !important;
       }
 
       .cp-auth-form-box .cp-password-strength.strong {
-        color: #dff4e4 !important;
-        background: rgba(142,182,155,.18) !important;
+        color: var(--success-bg) !important;
+        background: rgba(255,138,61,.18) !important;
       }
 
       @media (max-width: 1180px) {
@@ -6373,6 +6301,1022 @@ export function CrystalStyles() {
           transform: none !important;
         }
       }
+
+
+      /* ============================================================
+         COURSE CATALOGUE / MY COURSES / COURSE DETAIL ADDITIONS
+         ============================================================ */
+
+      .cp-account-menu-divider {
+        height: 1px;
+        margin: 7px 5px;
+        background: var(--line);
+      }
+
+      .cp-account-menu button.is-active {
+        color: var(--forest-800);
+        background: rgba(255,106,0,.09);
+      }
+
+      .cp-courses-page,
+      .cp-course-detail-page,
+      .cp-my-courses-page {
+        min-height: calc(100vh - 156px);
+        padding-top: 46px;
+      }
+
+      .cp-courses-page .cp-listing-hero,
+      .cp-my-courses-page .cp-my-classes-head {
+        position: relative;
+      }
+
+      .cp-courses-page .cp-listing-hero:after {
+        content: "";
+        display: block;
+        width: 88px;
+        height: 3px;
+        margin-top: 24px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--forest-800), var(--sage-500));
+      }
+
+      .cp-course-filter-panel {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background:
+          radial-gradient(circle at 100% 0, rgba(255,138,61,.18), transparent 34%),
+          color-mix(in srgb, var(--surface-1) 82%, transparent);
+        box-shadow: var(--shadow-sm);
+        backdrop-filter: blur(18px);
+      }
+
+      .cp-course-filter-panel:before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 4px;
+        background: linear-gradient(180deg, var(--forest-800), var(--sage-500));
+      }
+
+      .cp-course-filter-panel > * {
+        position: relative;
+        z-index: 1;
+        min-width: 0;
+      }
+
+      .cp-course-filter-panel label > span,
+      .cp-course-filter-panel .cp-search-shell > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-primary);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .cp-course-filter-panel .cp-input {
+        width: 100%;
+        max-width: none;
+      }
+
+      .cp-premium-class-grid,
+      .cp-course-grid,
+      .cp-my-course-grid {
+        align-items: stretch;
+      }
+
+      .cp-course-grid > div,
+      .cp-my-course-grid > div {
+        display: flex;
+        min-width: 0;
+      }
+
+      .cp-course-card,
+      .cp-my-course-grid .cp-class-card {
+        width: 100%;
+        min-width: 0;
+        min-height: 100%;
+      }
+
+      .cp-course-card {
+        border-color: rgba(255,106,0,.14);
+      }
+
+      .cp-course-card:hover {
+        border-color: rgba(255,106,0,.30);
+      }
+
+      .cp-course-card .cp-class-tag,
+      .cp-my-course-grid .cp-class-tag {
+        margin-bottom: 0;
+      }
+
+      .cp-course-card .cp-meta,
+      .cp-my-course-grid .cp-meta {
+        width: 100%;
+      }
+
+      .cp-course-card .cp-meta span,
+      .cp-my-course-grid .cp-meta span {
+        min-width: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        text-align: center;
+        line-height: 1.35;
+      }
+
+      .cp-course-card > .cp-btn,
+      .cp-my-course-grid .cp-form-actions {
+        margin-top: auto;
+      }
+
+      .cp-course-card:focus-visible,
+      .cp-my-course-grid .cp-class-card:focus-visible {
+        outline: 3px solid rgba(255,106,0,.24);
+        outline-offset: 4px;
+      }
+
+      .cp-my-courses-page .cp-portal-summary {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .cp-my-courses-page .cp-portal-card {
+        position: relative;
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      .cp-my-courses-page .cp-portal-card:before {
+        content: "";
+        position: absolute;
+        right: -34px;
+        top: -34px;
+        width: 92px;
+        height: 92px;
+        border-radius: 999px;
+        background: rgba(255,138,61,.13);
+      }
+
+      .cp-my-courses-page .cp-portal-card > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .cp-my-courses-page .cp-session-filter {
+        width: 100%;
+      }
+
+      .cp-my-courses-page .cp-session-filter label {
+        min-width: 0;
+      }
+
+      .cp-my-courses-page .cp-session-filter .cp-input {
+        width: 100%;
+      }
+
+      .cp-my-course-grid .cp-class-card {
+        padding: 20px;
+      }
+
+      .cp-my-course-grid .cp-my-class-registered {
+        overflow-wrap: anywhere;
+      }
+
+      .cp-my-course-grid .cp-my-class-actions {
+        align-items: stretch;
+      }
+
+      .cp-my-course-grid .cp-my-class-actions .cp-btn {
+        min-height: 42px;
+      }
+
+      .cp-course-detail-page .cp-detail-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(290px, 350px);
+      }
+
+      .cp-course-detail-page .cp-detail-main-card,
+      .cp-course-detail-page .cp-detail-side-card {
+        min-width: 0;
+      }
+
+      .cp-course-detail-page .cp-detail-main-card > h3 {
+        margin-top: 28px;
+      }
+
+      .cp-course-detail-page .cp-detail-stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .cp-course-detail-page .cp-module-card {
+        min-width: 0;
+      }
+
+      .cp-course-detail-page .cp-module-card details,
+      .cp-course-detail-page .cp-module-card summary {
+        min-width: 0;
+      }
+
+      .cp-course-detail-page .cp-module-card summary {
+        cursor: pointer;
+      }
+
+      .cp-course-detail-page .cp-detail-side-card {
+        top: 96px;
+      }
+
+      .cp-course-detail-page .cp-detail-action-stack .cp-btn:disabled {
+        opacity: .55;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .cp-course-detail-page .cp-trainer-card {
+        min-width: 0;
+      }
+
+      .cp-course-detail-page .cp-trainer-card > div {
+        min-width: 0;
+      }
+
+      .cp-course-detail-page .cp-trainer-card p,
+      .cp-course-detail-page .cp-trainer-card strong {
+        overflow-wrap: anywhere;
+      }
+
+      .cp-dynamic-enroll-form {
+        width: min(820px, 100%);
+      }
+
+      .cp-dynamic-enroll-form .cp-form {
+        min-width: 0;
+      }
+
+      .cp-dynamic-enroll-form .cp-input {
+        width: 100%;
+      }
+
+      .cp-dynamic-enroll-form button:disabled,
+      .cp-course-detail-page button:disabled,
+      .cp-my-courses-page button:disabled {
+        opacity: .55;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .cp-icon-btn {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: color-mix(in srgb, var(--surface-1) 90%, transparent);
+        color: var(--forest-800);
+        cursor: pointer;
+        transition:
+          transform .2s var(--ease),
+          background .2s var(--ease),
+          border-color .2s var(--ease),
+          color .2s var(--ease);
+      }
+
+      .cp-icon-btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--line-strong);
+        background: var(--surface-1);
+      }
+
+      .cp-spin {
+        animation: cpSpin .8s linear infinite;
+      }
+
+      @media (max-width: 1080px) {
+        .cp-my-courses-page .cp-portal-summary {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .cp-course-detail-page .cp-detail-layout {
+          grid-template-columns: minmax(0, 1fr) 310px;
+        }
+
+        .cp-course-filter-panel {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .cp-course-detail-page .cp-detail-layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .cp-course-detail-page .cp-detail-side-card {
+          position: static;
+        }
+
+        .cp-course-grid,
+        .cp-my-course-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .cp-course-detail-page .cp-detail-stat-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .cp-my-courses-page .cp-session-filter {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+
+        .cp-my-courses-page .cp-session-filter > button {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .cp-courses-page,
+        .cp-course-detail-page,
+        .cp-my-courses-page {
+          padding-top: 34px;
+        }
+
+        .cp-course-filter-panel,
+        .cp-my-courses-page .cp-session-filter {
+          grid-template-columns: minmax(0, 1fr) !important;
+          padding: 15px !important;
+          border-radius: 19px;
+        }
+
+        .cp-course-filter-panel > div[style*="grid-column"] {
+          grid-column: auto !important;
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .cp-course-filter-panel > div[style*="grid-column"] > div,
+        .cp-course-filter-panel > div[style*="grid-column"] > button {
+          width: 100%;
+        }
+
+        .cp-course-filter-panel > div[style*="grid-column"] > div > button {
+          flex: 1 1 150px;
+        }
+
+        .cp-course-grid,
+        .cp-my-course-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .cp-my-courses-page .cp-portal-summary {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+
+        .cp-my-courses-page .cp-my-classes-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .cp-my-courses-page .cp-my-classes-head > div:last-child {
+          width: 100%;
+        }
+
+        .cp-my-courses-page .cp-my-classes-head > div:last-child > button {
+          flex: 1 1 160px;
+        }
+
+        .cp-course-detail-page .cp-detail-stat-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .cp-course-detail-page .cp-detail-hero-meta {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .cp-course-detail-page .cp-detail-hero-meta span {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+        }
+
+        .cp-course-card .cp-meta,
+        .cp-my-course-grid .cp-meta {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+
+        .cp-course-card .cp-meta span,
+        .cp-my-course-grid .cp-meta span {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .cp-course-detail-page .cp-detail-hero-meta {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .cp-course-card,
+        .cp-my-course-grid .cp-class-card {
+          border-radius: 20px;
+        }
+
+        .cp-my-course-grid .cp-my-class-actions {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .cp-my-course-grid .cp-my-class-actions .cp-btn {
+          width: 100%;
+        }
+      }
+
+
+      /* ========================================================
+         SSP LIVE + MORPHQORE BRAND AND APPEARANCE MENU
+      ======================================================== */
+
+      .cp-logo {
+        flex: 0 1 auto;
+        min-width: 0;
+        gap: 14px;
+      }
+
+      .cp-ssp-brand,
+      .cp-morph-brand {
+        display: inline-flex;
+        align-items: center;
+        min-width: 0;
+      }
+
+      .cp-ssp-brand {
+        gap: 10px;
+        flex: 0 0 auto;
+      }
+
+      .cp-brand-divider {
+        width: 1px;
+        height: 34px;
+        flex: 0 0 1px;
+        background: var(--line);
+      }
+
+      .cp-morph-brand {
+        position: relative;
+        width: 145px;
+        height: 40px;
+        overflow: hidden;
+        flex: 0 0 145px;
+      }
+
+      .cp-morph-logo {
+        position: absolute;
+        inset: 50% auto auto 0;
+        display: block;
+        width: 100%;
+        max-height: 38px;
+        object-fit: contain;
+        object-position: left center;
+        transform: translateY(-50%);
+      }
+
+      html[data-theme="light"] .cp-morph-logo--dark,
+      html[data-theme="dark"] .cp-morph-logo--light {
+        display: none;
+      }
+
+      .cp-logo-text span,
+      .cp-footer-morph span {
+        color: var(--brand-orange);
+      }
+
+      .cp-theme-control {
+        position: relative;
+        flex: 0 0 auto;
+      }
+
+      .cp-theme-trigger {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 11px 6px 7px;
+        color: var(--text-primary);
+        background: color-mix(in srgb, var(--surface-1) 90%, transparent);
+        box-shadow: var(--shadow-sm);
+        cursor: pointer;
+        transition:
+          transform .22s var(--ease),
+          border-color .22s var(--ease),
+          background .22s var(--ease),
+          box-shadow .22s var(--ease);
+      }
+
+      .cp-theme-trigger:hover,
+      .cp-theme-trigger.is-open {
+        transform: translateY(-1px);
+        border-color: rgba(255, 106, 0, .44);
+        box-shadow: 0 14px 34px rgba(17, 17, 17, .12);
+      }
+
+      .cp-theme-trigger-icon,
+      .cp-theme-menu-head-icon,
+      .cp-theme-option-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--brand-orange);
+        background: var(--accent-subtle);
+        border: 1px solid var(--accent-border);
+      }
+
+      .cp-theme-trigger-icon {
+        width: 31px;
+        height: 31px;
+        flex: 0 0 31px;
+        border-radius: 999px;
+      }
+
+      .cp-theme-trigger-copy {
+        display: grid;
+        min-width: 66px;
+        text-align: left;
+        line-height: 1.08;
+      }
+
+      .cp-theme-trigger-copy small {
+        color: var(--text-muted);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .35px;
+      }
+
+      .cp-theme-trigger-copy strong {
+        margin-top: 3px;
+        color: var(--text-strong);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .cp-theme-trigger-chevron {
+        color: var(--text-muted);
+        transition: transform .22s var(--ease);
+      }
+
+      .cp-theme-trigger.is-open .cp-theme-trigger-chevron {
+        transform: rotate(180deg);
+      }
+
+      .cp-theme-menu {
+        position: absolute;
+        top: calc(100% + 13px);
+        right: 0;
+        z-index: 420;
+        width: min(320px, calc(100vw - 28px));
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        color: var(--text-primary);
+        background: color-mix(in srgb, var(--surface-elevated) 96%, transparent);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, .22);
+        backdrop-filter: blur(24px) saturate(130%);
+      }
+
+      .cp-theme-menu:before {
+        content: "";
+        position: absolute;
+        top: -7px;
+        right: 26px;
+        width: 13px;
+        height: 13px;
+        border-left: 1px solid var(--line);
+        border-top: 1px solid var(--line);
+        background: var(--surface-elevated);
+        transform: rotate(45deg);
+      }
+
+      .cp-theme-menu-head {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 9px 9px 13px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .cp-theme-menu-head-icon,
+      .cp-theme-option-icon {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        border-radius: 12px;
+      }
+
+      .cp-theme-menu-head > span:last-child,
+      .cp-theme-option-copy {
+        min-width: 0;
+        display: grid;
+        text-align: left;
+      }
+
+      .cp-theme-menu-head strong,
+      .cp-theme-option-copy strong {
+        color: var(--text-strong);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .cp-theme-menu-head small,
+      .cp-theme-option-copy small {
+        margin-top: 3px;
+        color: var(--text-muted);
+        font-size: 10px;
+        line-height: 1.3;
+      }
+
+      .cp-theme-options {
+        display: grid;
+        gap: 6px;
+        padding-top: 8px;
+      }
+
+      .cp-theme-option {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr) 24px;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid transparent;
+        border-radius: 15px;
+        padding: 9px;
+        color: var(--text-primary);
+        background: transparent;
+        cursor: pointer;
+        transition:
+          background .18s ease,
+          border-color .18s ease,
+          transform .18s ease;
+      }
+
+      .cp-theme-option:hover {
+        transform: translateX(2px);
+        background: var(--surface-3);
+      }
+
+      .cp-theme-option.is-active {
+        border-color: rgba(255, 106, 0, .32);
+        background: var(--accent-subtle);
+      }
+
+      .cp-theme-option.is-active .cp-theme-option-icon {
+        color: #ffffff;
+        border-color: var(--brand-orange);
+        background: var(--brand-orange);
+      }
+
+      .cp-theme-option-check {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--brand-orange);
+      }
+
+      .cp-theme-option:disabled {
+        cursor: wait;
+        opacity: .64;
+      }
+
+      .cp-account-menu-divider {
+        height: 1px;
+        margin: 6px 4px;
+        background: var(--line);
+      }
+
+      .cp-account-menu button.is-active {
+        color: var(--brand-orange);
+        background: var(--accent-subtle);
+      }
+
+      .cp-footer {
+        color: var(--text-muted);
+        background: color-mix(in srgb, var(--surface-1) 88%, transparent);
+        border-top-color: var(--line);
+      }
+
+      .cp-footer-brand-pair {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .cp-footer-brand-pair > strong:first-child {
+        color: var(--text-strong);
+      }
+
+      .cp-footer-brand-divider {
+        width: 1px;
+        height: 18px;
+        background: var(--line);
+      }
+
+      .cp-footer-morph {
+        color: var(--text-strong);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: .5px;
+      }
+
+
+      /* ========================================================
+         FOOTER CONTACT + MORPHQORE LINK
+      ======================================================== */
+      .cp-footer {
+        display: block;
+        padding: 0;
+        color: var(--text-muted);
+        background:
+          radial-gradient(circle at 10% 0%, rgba(255,106,0,.12), transparent 32%),
+          color-mix(in srgb, var(--surface-1) 94%, var(--page-bg));
+        border-top: 1px solid var(--line);
+      }
+
+      .cp-footer-main {
+        display: grid;
+        grid-template-columns: minmax(240px, 1.5fr) minmax(180px, .75fr) minmax(180px, .75fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+        width: min(1180px, calc(100% - 36px));
+        margin: 0 auto;
+        padding: clamp(38px, 5vw, 62px) 0 clamp(30px, 4vw, 44px);
+      }
+
+      .cp-footer-brand-block {
+        max-width: 460px;
+      }
+
+      .cp-footer-brand-block p {
+        max-width: 410px;
+        margin: 16px 0 0;
+        color: var(--text-muted);
+        font-size: 13px;
+        line-height: 1.75;
+      }
+
+      .cp-footer-brand-pair {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+      }
+
+      .cp-footer-brand-pair > strong:first-child {
+        color: var(--text-strong);
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -.25px;
+      }
+
+      .cp-footer-brand-divider {
+        width: 1px;
+        height: 22px;
+        background: var(--line);
+      }
+
+      .cp-footer-morph {
+        color: var(--text-strong);
+        font-size: 14px;
+        font-weight: 900;
+        letter-spacing: .55px;
+      }
+
+      .cp-footer-morph span {
+        color: var(--brand-orange);
+      }
+
+      .cp-footer-contact-block {
+        display: grid;
+        gap: 10px;
+      }
+
+      .cp-footer-label {
+        color: var(--text-strong);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.15px;
+        text-transform: uppercase;
+      }
+
+      .cp-footer-contact-block a {
+        width: fit-content;
+        color: var(--text-primary);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+        text-decoration: none;
+        text-underline-offset: 4px;
+        transition:
+          color .2s var(--ease),
+          transform .2s var(--ease),
+          text-decoration-color .2s var(--ease);
+      }
+
+      .cp-footer-contact-block a:hover,
+      .cp-footer-contact-block a:focus-visible {
+        color: var(--brand-orange);
+        text-decoration: underline;
+        text-decoration-color: var(--brand-orange);
+        transform: translateY(-1px);
+        outline: none;
+      }
+
+      .cp-footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        width: min(1180px, calc(100% - 36px));
+        margin: 0 auto;
+        padding: 18px 0 22px;
+        color: var(--text-muted);
+        border-top: 1px solid var(--line);
+        font-size: 12px;
+      }
+
+      html[data-theme="dark"] .cp-footer {
+        background:
+          radial-gradient(circle at 10% 0%, rgba(255,106,0,.14), transparent 34%),
+          #111111;
+      }
+
+      @media (max-width: 820px) {
+        .cp-footer-main {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .cp-footer-brand-block {
+          grid-column: 1 / -1;
+          max-width: 560px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .cp-footer-main {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          width: min(100% - 30px, 1180px);
+          padding-top: 34px;
+        }
+
+        .cp-footer-brand-block {
+          grid-column: auto;
+        }
+
+        .cp-footer-bottom {
+          flex-direction: column;
+          width: min(100% - 30px, 1180px);
+          padding-bottom: 20px;
+        }
+      }
+
+      /* ========================================================
+         DARK THEME SURFACE POLISH
+      ======================================================== */
+
+      html[data-theme="dark"] .crystal-pro-page {
+        background:
+          radial-gradient(circle at 12% -10%, rgba(255, 106, 0, .17), transparent 34%),
+          radial-gradient(circle at 92% 4%, rgba(255, 138, 61, .09), transparent 32%),
+          linear-gradient(180deg, var(--page-bg) 0%, #101010 50%, #0d0d0d 100%);
+      }
+
+      html[data-theme="dark"] .crystal-pro-page:before {
+        opacity: .2;
+        filter: saturate(1) contrast(1.12);
+      }
+
+      html[data-theme="dark"] .crystal-pro-page:after {
+        background:
+          radial-gradient(circle at 50% 0%, rgba(255, 106, 0, .055), transparent 40%),
+          linear-gradient(180deg, rgba(13, 13, 13, .72), rgba(13, 13, 13, .82) 42%, rgba(13, 13, 13, .94));
+      }
+
+      html[data-theme="dark"] .cp-nav {
+        background: color-mix(in srgb, var(--surface-1) 84%, transparent);
+        border-bottom-color: var(--line);
+      }
+
+      html[data-theme="dark"] :is(
+        .cp-account-trigger,
+        .cp-account-menu,
+        .cp-theme-trigger,
+        .cp-theme-menu,
+        .cp-nav-secondary
+      ) {
+        background: color-mix(in srgb, var(--surface-elevated) 94%, transparent);
+      }
+
+      html[data-theme="dark"] :is(
+        input,
+        textarea,
+        select,
+        .cp-input,
+        .cp-textarea,
+        .cp-select
+      ) {
+        color: var(--text-primary);
+        background-color: var(--surface-2);
+      }
+
+      html[data-theme="dark"] :is(input, textarea)::placeholder {
+        color: #7f7f7f;
+      }
+
+      html[data-theme="dark"] img {
+        color-scheme: dark;
+      }
+
+      @media (max-width: 1180px) {
+        .cp-morph-brand {
+          width: 118px;
+          flex-basis: 118px;
+        }
+
+        .cp-theme-trigger-copy {
+          display: none;
+        }
+
+        .cp-theme-trigger {
+          padding-right: 8px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .cp-morph-brand {
+          width: 105px;
+          flex-basis: 105px;
+        }
+
+        .cp-brand-divider {
+          height: 30px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .cp-logo {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .cp-theme-control,
+        .cp-theme-trigger {
+          width: 100%;
+        }
+
+        .cp-theme-trigger {
+          justify-content: center;
+        }
+
+        .cp-theme-trigger-copy {
+          display: grid;
+        }
+
+        .cp-theme-menu {
+          left: 0;
+          right: auto;
+          width: 100%;
+        }
+
+        .cp-theme-menu:before {
+          left: 50%;
+          right: auto;
+          transform: translateX(-50%) rotate(45deg);
+        }
+      }
+
+      @media (max-width: 430px) {
+        .cp-morph-brand {
+          width: 92px;
+          flex-basis: 92px;
+        }
+
+        .cp-logo-text {
+          font-size: 19px;
+        }
+
+        .cp-logo-mark {
+          width: 34px;
+          height: 34px;
+          border-radius: 12px;
+        }
+      }
+
     `}</style>
   );
 }

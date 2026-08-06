@@ -1,16 +1,91 @@
-import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { routeForPage } from "./sessionUtils.js";
-import { Theme4 } from "./Theme4.jsx";
+import {
+  useLocation,
+  useNavigate,
+  useParams,
+} from "react-router-dom";
 
-export default function CrystalPageShell({ page = "home" }) {
-  const navigate = useNavigate();
-  const params = useParams();
-  const location = useLocation();
-  const detailId = params.id;
+import {
+  routeForPage,
+} from "./sessionUtils.js";
 
-  const setPage = (nextPage) => {
-    const nextRoute = routeForPage[nextPage] || "/";
-    navigate(nextRoute);
+import {
+  Theme4,
+} from "./Theme4.jsx";
+
+const PAGE_ROUTES = {
+  home: "/",
+
+  courses: "/courses",
+
+  masterclasses:
+    "/masterclasses",
+
+  login: "/login",
+
+  register: "/register",
+
+  career: "/career",
+
+  "change-password":
+    "/student/reset-password",
+
+  "my-classes":
+    "/student/my-classes",
+
+  "my-courses":
+    "/student/my-courses",
+};
+
+const resolveDetailId = (
+  params,
+) =>
+  params.slugOrId ||
+  params.enrollmentId ||
+  params.masterclassId ||
+  params.courseId ||
+  params.id ||
+  "";
+
+export default function CrystalPageShell({
+  page = "home",
+}) {
+  const navigate =
+    useNavigate();
+
+  const params =
+    useParams();
+
+  const location =
+    useLocation();
+
+  const detailId =
+    resolveDetailId(params);
+
+  const setPage = (
+    nextPage,
+    options = {},
+  ) => {
+    const {
+      replace = false,
+      state,
+    } = options;
+
+    const nextRoute =
+      PAGE_ROUTES[
+        nextPage
+      ] ||
+      routeForPage[
+        nextPage
+      ] ||
+      "/";
+
+    navigate(
+      nextRoute,
+      {
+        replace,
+        state,
+      },
+    );
   };
 
   return (
@@ -22,3 +97,7 @@ export default function CrystalPageShell({ page = "home" }) {
     />
   );
 }
+
+export {
+  CrystalPageShell,
+};
